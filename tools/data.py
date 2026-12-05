@@ -5,7 +5,7 @@ Tukar maklumat di sini, kemudian jalankan:  python3 tools/build.py
 
 # Domain laman (sama dengan fail CNAME untuk GitHub Pages).
 SITE = "https://mrabsorberkelantan.com"
-VERSION = "20261205-5"          # naikkan setiap kali CSS/JS berubah (cache-busting)
+VERSION = "20261205-6"          # naikkan setiap kali CSS/JS berubah (cache-busting)
 UPDATED = "2026-12-05"          # tarikh kemas kini (ISO)
 UPDATED_MS = "5 Disember 2026"
 

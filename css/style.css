@@ -534,3 +534,19 @@ p{overflow-wrap:anywhere}
 .follow p b{color:var(--text)}
 .soc--big{margin-top:0}
 .soc--big a{padding:12px 20px;font-size:15px}
+/* Butang media sosial tergantung (tepi kanan) */
+.srail{position:fixed;right:0;top:50%;z-index:58;display:flex;flex-direction:column;gap:6px;transform:translateY(-50%);animation:srailIn .7s var(--ease) 1s both}
+.srail a{position:relative;display:flex;align-items:center;gap:10px;width:44px;height:44px;padding:0 0 0 11px;overflow:hidden;border-radius:14px 0 0 14px;color:#fff;font:700 13px/1 var(--f-body);white-space:nowrap;box-shadow:-6px 8px 22px -10px rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.18);border-right:0;transition:width .35s var(--ease),filter .3s}
+.srail .ico{flex:0 0 22px;width:22px;height:22px}
+.srail span{opacity:0;transition:opacity .25s}
+.srail__facebook{background:#1877f2}
+.srail__instagram{background:radial-gradient(circle at 30% 110%,#fdf497 0,#fd5949 40%,#d6249f 62%,#285aeb 95%)}
+.srail__tiktok{background:#0b0b0f;text-shadow:-1px 0 #25f4ee,1px 0 #fe2c55}
+.srail__tiktok .ico{filter:drop-shadow(-1.2px -1px 0 #25f4ee) drop-shadow(1.2px 1px 0 #fe2c55)}
+.srail a:hover,.srail a:focus-visible{width:128px;filter:brightness(1.08)}
+.srail a:hover span,.srail a:focus-visible span{opacity:1}
+@keyframes srailIn{from{transform:translate(110%,-50%)}to{transform:translate(0,-50%)}}
+.js:not(.cover-seen) .srail{display:none}
+body.lock .srail{visibility:hidden}
+@media (max-width:480px){.srail a{width:40px;height:40px;padding-left:9px}.srail .ico{flex-basis:21px;width:21px;height:21px}}
+@media (prefers-reduced-motion:reduce){.srail{animation:none}}

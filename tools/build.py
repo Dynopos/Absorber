@@ -182,6 +182,7 @@ def footer(prefix, home):
   <div class="wrap foot__copy">© <span id="yr">2026</span> {NAME} · {LEGAL} · {KEYWORD} — Pasir Mas, Kota Bharu &amp; Pengkalan Chepa</div>
 </footer>
 
+<nav class="srail" aria-label="Media sosial {NAME}">{"".join(f'<a class="srail__{n.lower()}" href="{u}" target="_blank" rel="noopener me" aria-label="{n} {E(lbl)}"><svg class="ico" aria-hidden="true"><use href="#{ic}"/></svg><span>{n}</span></a>' for n, u, ic, lbl in SOCIAL)}</nav>
 <a class="fab" href="{h}#cawangan" data-pick aria-label="WhatsApp {NAME}"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp Kami</span></a>
 <a class="totop" href="#nav" aria-label="Kembali ke atas">↑</a>
 """
