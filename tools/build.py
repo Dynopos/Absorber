@@ -498,7 +498,7 @@ def build_home():
   <div class="owner">
     <figure class="owner__photo reveal">{pic(OWNER["img"], OWNER["img_alt"], "(min-width: 1024px) 34vw, (min-width: 700px) 45vw, 100vw")}
       <figcaption><b>{E(OWNER["name"])}</b><span>{E(OWNER["role"])}</span></figcaption>
-      <span class="badge badge--red owner__award">🏆 {E(OWNER["award"])}</span>
+      <span class="badge badge--red owner__award">🏆 {E(OWNER["badge"])}</span>
     </figure>
     <div class="owner__body reveal" style="--d:.08s">
       <span class="eyebrow"><span class="dot"></span>Kenali Pemilik</span>
