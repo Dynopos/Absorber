@@ -18,8 +18,24 @@ IMG = "assets/img/"
 DIMS = {  # lebar 960 → tinggi (diukur selepas optimumkan)
     "hero": 720, "pasukan-pasir-mas": 720, "cawangan-kota-bharu": 1280, "axia-proexpert": 1280,
     "chassis-road-simulator": 1280, "axia-suspension-set": 1280, "booth-expo": 719, "cawangan-nns-autocare": 407,
+    # Snapshot daripada video (resolusi asal video; fail "-960" = saiz asal, tidak dibesarkan)
+    "cawangan-pengkalan-chepa": (576, 675), "chassis-simulator-pengkalan-chepa": (464, 832),
+    "dinding-pameran-absorber": (576, 1024), "full-checking-bawah-kereta": (464, 832),
+    "juruteknik-bay-2": (576, 1024), "perbandingan-absorber": (576, 686), "roda-atas-simulator": (576, 675),
+    "semakan-enjin": (464, 832), "servis-aircond-mesin": (576, 984), "set-proexpert-myvi": (576, 1024),
 }
-def h480(n): return round(DIMS[n] / 2)
+def dim(n):  # (lebar, tinggi) fail "-960"
+    v = DIMS[n]; return v if isinstance(v, tuple) else (960, v)
+def dim480(n):  # (lebar, tinggi) fail "-480"
+    w, h = dim(n); return (480, round(h * 480 / w)) if w > 480 else (w, h)
+def srcset(n, prefix="", big=False):
+    w, _ = dim(n)
+    s = (f"{prefix}{IMG}{n}-480.webp 480w, " if w > 480 else "") + f"{prefix}{IMG}{n}-960.webp {w}w"
+    return s + (f", {prefix}{IMG}{n}-1600.webp 1600w" if big else "")
+def figure(n, cap, prefix):  # gambar dalam artikel
+    w, h = dim(n)
+    return (f'<figure class="fig"><img src="{prefix}{IMG}{n}-960.webp" width="{w}" height="{h}" alt="{E(cap)}" loading="lazy">'
+            f'<figcaption>{E(cap)}</figcaption></figure>')
 
 def write(rel, text):
     p = os.path.join(ROOT, rel)
@@ -170,9 +186,9 @@ def tail(prefix):
 """
 
 def pic(n, alt, sizes, lazy=True, big=False, cls="", w=960):
-    srcset = f"{IMG}{n}-480.webp 480w, {IMG}{n}-960.webp 960w" + (f", {IMG}{n}-1600.webp 1600w" if big else "")
-    return (f'<img{" class=%s" % cls if cls else ""} src="{IMG}{n}-960.webp" srcset="{srcset}" sizes="{sizes}" '
-            f'width="960" height="{DIMS[n]}" alt="{E(alt)}"' + (' loading="lazy"' if lazy else ' fetchpriority="high"') + ">")
+    w, h = dim(n)
+    return (f'<img{" class=%s" % cls if cls else ""} src="{IMG}{n}-960.webp" srcset="{srcset(n, big=big)}" sizes="{sizes}" '
+            f'width="{w}" height="{h}" alt="{E(alt)}"' + (' loading="lazy"' if lazy else ' fetchpriority="high"') + ">")
 
 # ---------------------------------------------------------------- JSON-LD
 ORG_ID = SITE + "/#org"
@@ -232,7 +248,7 @@ def svc_card(s, i):
         sizes = "(min-width: 1024px) 40vw, (min-width: 700px) 50vw, 100vw"
         badge = f'<span class="badge badge--{"red" if s["red"] else "green"}">{E(s["badge"])}</span>' if s.get("badge") else ""
         media = (f'<div class="svc__media" data-zoom="{IMG}{s["img"]}-960.webp" data-cap="{E(s["img_alt"])}">'
-                 + pic(s["img"], s["img_alt"], sizes) + badge + "</div>")
+                 + pic(s["img"], s["img_alt"], sizes).replace("<img ", f'<img style="object-position:{s["pos"]}" ' if s.get("pos") else "<img ", 1) + badge + "</div>")
     ico = "" if s.get("img") else f'<span class="svc__ico"><svg class="ico" aria-hidden="true"><use href="#{s["icon"]}"/></svg></span>'
     items = "".join(f"<li>{E(x)}</li>" for x in s["items"])
     more = f'<a class="btn btn--line" href="{s["more"][0]}">{s["more"][1]}</a>' if s.get("more") else ""
@@ -277,7 +293,7 @@ def branch_card(b, i):
 
 def art_card(a, prefix, i=0):
     return f"""    <a class="art reveal" href="{prefix}artikel/{a['slug']}/" style="--d:{i * .08:.2f}s">
-      <div class="art__media"><img src="{prefix}{IMG}{a['img']}-480.webp" width="480" height="{h480(a['img'])}" alt="{E(a['img_alt'])}" loading="lazy"></div>
+      <div class="art__media"><img src="{prefix}{IMG}{a['img']}-480.webp" width="{dim480(a['img'])[0]}" height="{dim480(a['img'])[1]}" alt="{E(a['img_alt'])}" loading="lazy"></div>
       <div class="art__body"><span class="tag">Panduan · {a['minutes']} min baca</span><h3>{E(a['title'])}</h3><p>{E(a['desc'])}</p><span class="art__more">Baca artikel →</span></div>
     </a>
 """
@@ -446,7 +462,7 @@ def build_home():
 <section class="section wrap" id="galeri" aria-labelledby="gal-h">
   <div class="head reveal"><div><span class="eyebrow"><span class="dot"></span>Galeri</span><h2 id="gal-h">Kerja &amp; <em>Bengkel Kami</em></h2><p class="sub">Gambar sebenar cawangan dan kerja Mr Absorber — tekan untuk paparan penuh.</p></div></div>
   <div class="gallery reveal" id="gallery">
-{''.join(f'    <button type="button" data-full="{IMG}{n}-960.webp" data-cap="{E(c)}"><img src="{IMG}{n}-480.webp" width="480" height="{h480(n)}" alt="{E(c)} — {NAME}" loading="lazy"></button>' + chr(10) for n, c in GALLERY)}  </div>
+{''.join(f'    <button type="button" data-full="{IMG}{n}-960.webp" data-cap="{E(c)}"><img src="{IMG}{n}-480.webp" width="{dim480(n)[0]}" height="{dim480(n)[1]}" alt="{E(c)} — {NAME}" loading="lazy"></button>' + chr(10) for n, c in GALLERY)}  </div>
 </section>
 
 <!-- ============ ARTIKEL ============ -->
@@ -465,7 +481,7 @@ def build_home():
     <div class="reveal">
       <span class="eyebrow"><span class="dot"></span>Tentang Kami</span>
       <h2 id="about-h">Tentang <em>{NAME}</em></h2>
-      <p class="about__lead">{NAME} ialah pakar servis kereta Kelantan yang beroperasi sejak {SINCE}, dengan tiga cawangan di Pasir Mas (Kampung Kasa, Jalan Pasir Pekan), Kota Bharu (Jalan Kuala Krai, Batu 4) dan Pengkalan Chepa (Bangunan Koperasi Guru, Padang Bongor). Kami menyediakan servis bengkel, checking absorber, checking komponen suspension, semakan masalah aircond, diagnosis masalah kereta serta jualan semua komponen suspension untuk lebih 70 model kereta.</p>
+      <p class="about__lead">{NAME} ialah pakar servis kereta Kelantan yang beroperasi sejak {SINCE}, dengan tiga cawangan di Pasir Mas (Kampung Kasa, Jalan Pasir Pekan), Kota Bharu (Tunjong, Jalan Kuala Krai Batu 4) dan Pengkalan Chepa (Bangunan Koperasi Guru, Padang Bongor). Kami menyediakan servis bengkel, checking absorber, checking komponen suspension, semakan masalah aircond, diagnosis masalah kereta serta jualan semua komponen suspension untuk lebih 70 model kereta.</p>
       <p>Slogan kami — <strong>{SLOGAN}</strong> — datang daripada apa yang pelanggan rasa selepas kereta diservis dan dibaiki: lebih stabil, senyap dan selesa. {NAME} dimiliki oleh {LEGAL} dan turut menyertai pameran automotif.</p>
       <p>Kami menjual dan memasang jenama seperti {", ".join(BRANDS[:-1])} dan {BRANDS[-1]}, serta menggunakan pelincir Mannol untuk servis minyak hitam.</p>
     </div>
@@ -475,7 +491,7 @@ def build_home():
         <div><dt>Nama</dt><dd>{NAME} ({LEGAL})</dd></div>
         <div><dt>Jenis</dt><dd>Pakar servis kereta Kelantan — bengkel kereta &amp; pengedar alat ganti</dd></div>
         <div><dt>Sejak</dt><dd>{SINCE}</dd></div>
-        <div><dt>Cawangan</dt><dd>Pasir Mas · Kota Bharu (Batu 4, Jalan Kuala Krai) · Pengkalan Chepa</dd></div>
+        <div><dt>Cawangan</dt><dd>Pasir Mas · Kota Bharu (Tunjong, Batu 4 Jalan Kuala Krai) · Pengkalan Chepa</dd></div>
         <div><dt>Servis</dt><dd>Servis bengkel &amp; minyak hitam, checking absorber, checking komponen suspension, masalah aircond, diagnose kereta, jualan komponen suspension</dd></div>
         <div><dt>Jenama</dt><dd>{", ".join(BRANDS)}</dd></div>
         <div><dt>Kereta</dt><dd>70+ model — {", ".join(CARS)}</dd></div>
@@ -519,6 +535,7 @@ def build_article(a):
     path = f"/artikel/{a['slug']}/"
     url = SITE + path
     body = a["body"].replace("{HOME}", prefix).replace("{ART}", prefix + "artikel/")
+    body = re.sub(r'<\?fig ([\w-]+) \| (.+?)\?>', lambda m: figure(m.group(1), m.group(2), prefix), body)
     toc = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body)
     words = len(re.sub(r"<[^>]+>", " ", body).split())
     graph = [website_node(), org_node(),
@@ -540,7 +557,7 @@ def build_article(a):
     toc_html = "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in toc)
     faq_html = "".join(f"<details><summary>{E(q)}</summary><p>{E(ans)}</p></details>" for q, ans in a["faq"])
     others = [x for x in ARTICLES if x["slug"] != a["slug"]]
-    srcset = f"{prefix}{IMG}{a['img']}-480.webp 480w, {prefix}{IMG}{a['img']}-960.webp 960w"
+    ss = srcset(a['img'], prefix)
     out += f"""
 <main id="kandungan" class="wrap">
   <article class="post">
@@ -550,7 +567,7 @@ def build_article(a):
       <h1>{E(a['title'])}</h1>
       <div class="post__meta"><span>Oleh <strong>{NAME}</strong></span><span><time datetime="{UPDATED}">{UPDATED_MS}</time></span><span>{a['minutes']} min baca</span></div>
     </header>
-    <figure class="post__hero"><img style="object-position:{a.get('pos', '50% 50%')}" src="{prefix}{IMG}{a['img']}-960.webp" srcset="{srcset}" sizes="(min-width: 860px) 820px, 100vw" width="960" height="{DIMS[a['img']]}" alt="{E(a['img_alt'])}" fetchpriority="high"></figure>
+    <figure class="post__hero"><img style="object-position:{a.get('pos', '50% 50%')}" src="{prefix}{IMG}{a['img']}-960.webp" srcset="{ss}" sizes="(min-width: 860px) 820px, 100vw" width="{dim(a['img'])[0]}" height="{dim(a['img'])[1]}" alt="{E(a['img_alt'])}" fetchpriority="high"></figure>
     <p class="post__cap">{E(a['cap'])}</p>
     <div class="tldr"><strong>Ringkasan</strong><p>{E(a['tldr'])}</p></div>
     <nav class="toc" aria-label="Isi kandungan"><strong>Isi Kandungan</strong><ol>{toc_html}<li><a href="#soalan-artikel">Soalan lazim</a></li></ol></nav>
@@ -618,7 +635,7 @@ def build_404():
 def build_meta_files():
     lines = [f"# {NAME} — {KEYWORD}", "",
              f"> {NAME} ialah pakar servis kereta Kelantan, Malaysia, sejak {SINCE}. "
-             "Tiga cawangan: Pasir Mas, Kota Bharu (Jalan Kuala Krai, Batu 4) dan Pengkalan Chepa. "
+             "Tiga cawangan: Pasir Mas, Kota Bharu (Tunjong, Jalan Kuala Krai Batu 4) dan Pengkalan Chepa. "
              "Servis bengkel & minyak hitam, checking absorber, checking komponen suspension, masalah aircond, diagnose kereta dan jualan semua komponen suspension.", "",
              "## Fakta", f"- Nama: {NAME} (dimiliki {LEGAL})", f"- Slogan: {SLOGAN} · {TAGLINE}", f"- Sejak: {SINCE}",
              "- Kereta: lebih 70 model — " + ", ".join(CARS), "- Jenama suspension: " + ", ".join(BRANDS), "- Minyak hitam: Mannol",

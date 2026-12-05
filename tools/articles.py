@@ -80,6 +80,7 @@ ARTICLES = [
 <li><strong>Lokasi.</strong> Pilih cawangan terdekat supaya mudah untuk servis susulan.</li>
 </ol>
 
+<?fig semakan-enjin | Semakan ruang enjin oleh juruteknik Mr Absorber?>
 <h2 id="mr-absorber">Servis kereta di Mr Absorber — 3 cawangan Kelantan</h2>
 <p><strong>Mr Absorber</strong> beroperasi sejak 2013 sebagai pakar servis kereta Kelantan, mengendalikan lebih 70 model kereta termasuk Proton, Perodua, Honda, Toyota, Mitsubishi, Naza dan Kia. Servis yang disediakan:</p>
 <ul>
@@ -89,13 +90,13 @@ ARTICLES = [
 <li>Diagnose masalah kereta</li>
 <li>Jualan semua komponen suspension — ProExpert, KYB, FTuned Racing, 4Flex, Greber, Proride, Eibach, H&amp;R dan lain-lain</li>
 </ul>
-<p>Cawangan: <a href="{HOME}#cawangan">Pasir Mas (Kampung Kasa, Jalan Pasir Pekan)</a>, <a href="{HOME}#cawangan">Kota Bharu (Jalan Kuala Krai, Batu 4)</a> dan <a href="{HOME}#cawangan">Pengkalan Chepa (Bangunan Koperasi Guru, Padang Bongor)</a>.</p>
+<p>Cawangan: <a href="{HOME}#cawangan">Pasir Mas (Kampung Kasa, Jalan Pasir Pekan)</a>, <a href="{HOME}#cawangan">Kota Bharu (Tunjong, Jalan Kuala Krai Batu 4)</a> dan <a href="{HOME}#cawangan">Pengkalan Chepa (Bangunan Koperasi Guru, Padang Bongor)</a>.</p>
 """,
 "faq": [
     ("Berapa kerap perlu servis kereta di Kelantan?",
      "Sebagai panduan umum, tukar minyak hitam setiap 5,000 km (mineral) hingga 10,000 km (fully synthetic) atau 6 bulan, mana yang dahulu. Kereta yang kerap melalui jalan berlubang, banjir atau trafik sesak wajar diservis lebih awal. Rujuk manual pemilik untuk jadual tepat."),
     ("Di mana pakar servis kereta di Kelantan?",
-     "Mr Absorber ialah pakar servis kereta Kelantan sejak 2013 dengan 3 cawangan: Pasir Mas, Kota Bharu (Jalan Kuala Krai, Batu 4) dan Pengkalan Chepa."),
+     "Mr Absorber ialah pakar servis kereta Kelantan sejak 2013 dengan 3 cawangan: Pasir Mas, Kota Bharu (Tunjong, Jalan Kuala Krai Batu 4) dan Pengkalan Chepa."),
     ("Apa perlu disemak selepas kereta meredah banjir?",
      "Semak minyak hitam dan minyak gear (warna seperti susu menandakan air masuk), brek, bearing roda, suspension, kabin dan aircond, serta sambungan elektrik."),
 ],
@@ -166,6 +167,7 @@ ARTICLES = [
 </table>
 <p>Di Mr Absorber, pilihan jenama termasuk ProExpert, KYB, FTuned Racing, 4Flex, Greber, Proride, Eibach, H&amp;R, Saiko, KSW dan HUKU — juruteknik akan mencadangkan kombinasi ikut bajet dan gaya pemanduan anda.</p>
 
+<?fig chassis-simulator-pengkalan-chepa | Chassis Road Simulator di Mr Absorber Pengkalan Chepa?>
 <h2 id="kenapa-mr-absorber">Checking absorber di Mr Absorber</h2>
 <p>Sejak 2013, Mr Absorber memberi tumpuan kepada suspension untuk lebih 70 model kereta. Bengkel dilengkapi bay pemasangan dan mesin Chassis Road Simulator untuk membantu mengesan punca bunyi. Ramai pelanggan menyifatkan hasilnya dengan slogan kami: <strong>pandu kereta lama seakan baru</strong>.</p>
 <p>Datang ke cawangan <a href="{HOME}#cawangan">Pasir Mas, Kota Bharu atau Pengkalan Chepa</a>, atau baca juga <a href="{ART}servis-kereta-kelantan-panduan-lengkap/">panduan lengkap servis kereta Kelantan</a>.</p>
@@ -238,6 +240,7 @@ ARTICLES = [
 <li>Kereta baru melalui banjir dan aircond berbau atau tidak berfungsi.</li>
 </ul>
 
+<?fig servis-aircond-mesin | Mesin servis aircond di bengkel Mr Absorber?>
 <h2 id="mr-absorber">Checking aircond kereta di Mr Absorber</h2>
 <p>Sebagai pakar servis kereta Kelantan, Mr Absorber menyediakan <a href="{HOME}#servis">checking masalah aircond kereta</a> dan <a href="{HOME}#servis">diagnose masalah kereta</a> di cawangan Pasir Mas, Kota Bharu dan Pengkalan Chepa. Terangkan simptom melalui WhatsApp terlebih dahulu supaya juruteknik bersedia apabila anda tiba.</p>
 <p>Baca juga: <a href="{ART}servis-kereta-kelantan-panduan-lengkap/">Panduan lengkap servis kereta Kelantan</a> dan <a href="{ART}tanda-absorber-kereta-rosak/">7 tanda absorber kereta rosak</a>.</p>
@@ -248,7 +251,7 @@ ARTICLES = [
     ("Perlu ke tambah gas aircond kereta setiap tahun?",
      "Tidak sepatutnya. Sistem aircond adalah sistem tertutup; jika gas berkurang, kemungkinan besar ada kebocoran yang perlu dicari dan dibaiki."),
     ("Di mana boleh check aircond kereta di Kelantan?",
-     "Mr Absorber menyediakan checking masalah aircond kereta di cawangan Pasir Mas, Kota Bharu (Jalan Kuala Krai, Batu 4) dan Pengkalan Chepa."),
+     "Mr Absorber menyediakan checking masalah aircond kereta di cawangan Pasir Mas, Kota Bharu (Tunjong, Jalan Kuala Krai Batu 4) dan Pengkalan Chepa."),
 ],
 },
 ]

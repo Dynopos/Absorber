@@ -5,7 +5,7 @@ Tukar maklumat di sini, kemudian jalankan:  python3 tools/build.py
 
 # Domain laman. TUKAR kepada domain sebenar sebelum terbit (cth. https://www.mrabsorber.com.my).
 SITE = "https://mrabsorber.com.my"
-VERSION = "20261205-2"          # naikkan setiap kali CSS/JS berubah (cache-busting)
+VERSION = "20261205-3"          # naikkan setiap kali CSS/JS berubah (cache-busting)
 UPDATED = "2026-12-05"          # tarikh kemas kini (ISO)
 UPDATED_MS = "5 Disember 2026"
 
@@ -38,12 +38,12 @@ BRANCHES = [
         "id": "kota-bharu",
         "name": "Mr Absorber Kota Bharu",
         "area": "Kota Bharu",
-        "street": "Tingkat Bawah, PT1508, Jalan Kuala Krai, Batu 4",
+        "street": "Tingkat Bawah, PT1508, Jalan Kuala Krai, Batu 4, Tunjong",
         "postal": "16010",
         "locality": "Kota Bharu",
-        "full": "Tingkat Bawah, PT1508, Jalan Kuala Krai, Batu 4, 16010 Kota Bharu, Kelantan",
+        "full": "Tingkat Bawah, PT1508, Jalan Kuala Krai, Batu 4, Tunjong, 16010 Kota Bharu, Kelantan",
         "img": "cawangan-kota-bharu", "pos": "50% 64%",
-        "img_alt": "Kedai Mr Absorber Kota Bharu di PT1508 Jalan Kuala Krai Batu 4",
+        "img_alt": "Kedai Mr Absorber Kota Bharu (Tunjong) di PT1508 Jalan Kuala Krai Batu 4",
         "people": [("Zul", "60147506537", "014-750 6537"), ("Firdaus", "60196274525", "019-627 4525")],
         "hours": "Buka setiap hari · 9:30 pagi – 6:00 petang",
         "hours_spec": {"opens": "09:30", "closes": "18:00"},
@@ -61,7 +61,7 @@ BRANCHES = [
         "img_alt": "Cawangan Mr Absorber bersebelahan NNS Group Autocare dengan bengkel servis berbumbung",
         "people": [("Azim", "60174159582", "017-415 9582"), ("Faiz", "60179084897", "017-908 4897")],
         "hours": None,
-        "extra": "Bersebelahan NNS Group Autocare — pusat servis kenderaan & rakan rasmi minyak pelincir Mannol.",
+        "extra": "Bersebelahan NNS Group Autocare — pusat servis kenderaan & rakan rasmi minyak pelincir Mannol. Dilengkapi mesin Chassis Road Simulator.",
     },
 ]
 
@@ -100,6 +100,7 @@ SERVICES = [
     },
     {
         "id": "servis-bengkel", "kind": "", "red": False, "icon": "i-oil",
+        "img": "semakan-enjin", "pos": "50% 62%", "img_alt": "Juruteknik Mr Absorber memeriksa ruang enjin kereta",
         "tag": "Workshop Service", "title": "Servis Bengkel & Minyak Hitam",
         "desc": "Servis berkala untuk kereta harian — tukar minyak hitam & penapis dengan pelincir Mannol sambil keadaan am kereta disemak.",
         "items": [
@@ -112,6 +113,7 @@ SERVICES = [
     },
     {
         "id": "aircond", "kind": "", "red": True, "icon": "i-snow",
+        "img": "servis-aircond-mesin", "pos": "50% 78%", "img_alt": "Mesin servis aircond kereta disambung ke sistem aircond di bengkel Mr Absorber",
         "tag": "Aircond", "title": "Masalah Aircond Kereta",
         "desc": "Aircond tak sejuk, sejuk sekejap-sekejap, berbau atau berbunyi? Cuaca panas Kelantan memang menguji sistem aircond — kami periksa puncanya.",
         "items": [
@@ -125,6 +127,7 @@ SERVICES = [
     },
     {
         "id": "diagnose", "kind": "", "red": False, "icon": "i-scan",
+        "img": "full-checking-bawah-kereta", "pos": "50% 30%", "img_alt": "Juruteknik membuat full checking bahagian bawah kereta dengan senarai semak",
         "tag": "Diagnose", "title": "Diagnose Masalah Kereta",
         "desc": "Lampu amaran menyala, enjin bergegar, bunyi pelik atau stereng tak lurus? Ceritakan simptomnya — kami bantu kenal pasti punca.",
         "items": [
@@ -164,20 +167,27 @@ PARTS = [
 
 GALLERY = [
     ("hero", "Pasukan Mr Absorber di cawangan Pasir Mas"),
-    ("cawangan-kota-bharu", "Mr Absorber Kota Bharu — Jalan Kuala Krai, Batu 4"),
+    ("cawangan-kota-bharu", "Mr Absorber Kota Bharu (Tunjong) — Jalan Kuala Krai, Batu 4"),
     ("chassis-road-simulator", "Mesin Chassis Road Simulator di bengkel Mr Absorber"),
     ("axia-proexpert", "Perodua Axia — set ProExpert & minyak Mannol di Bay 1"),
     ("cawangan-nns-autocare", "Cawangan Mr Absorber & NNS Group Autocare"),
     ("axia-suspension-set", "Set lengkap suspension sebelum dipasang"),
     ("booth-expo", "Booth Mr Absorber di pameran automotif"),
     ("pasukan-pasir-mas", "Bengkel Pemasangan Absorber & Mr Absorber Pasir Mas"),
+    ("chassis-simulator-pengkalan-chepa", "Chassis Road Simulator di cawangan Pengkalan Chepa"),
+    ("juruteknik-bay-2", "Juruteknik Mr Absorber di Bay 2"),
+    ("dinding-pameran-absorber", "Ruang menunggu dengan dinding pameran absorber & spring"),
+    ("roda-atas-simulator", "Roda di atas plat Chassis Road Simulator — bantu kesan bunyi & hentakan"),
+    ("set-proexpert-myvi", "Set absorber, spring & mounting ProExpert sebelum dipasang"),
+    ("perbandingan-absorber", "Juruteknik terangkan beza absorber standard & sport"),
+    ("cawangan-pengkalan-chepa", "Mr Absorber Pengkalan Chepa, bersebelahan NNS Group Autocare"),
 ]
 
 # Soalan lazim — teks ini dipaparkan DAN dimasukkan ke FAQPage JSON-LD (mesti sama).
 FAQ = [
     ("Di mana bengkel Mr Absorber di Kelantan?",
      "Mr Absorber ada 3 cawangan di Kelantan: (1) Pasir Mas — Lot 12406, Kampung Kasa, Jalan Pasir Pekan, 17000 Pasir Mas; "
-     "(2) Kota Bharu — Tingkat Bawah, PT1508, Jalan Kuala Krai, Batu 4, 16010 Kota Bharu; "
+     "(2) Kota Bharu — Tingkat Bawah, PT1508, Jalan Kuala Krai, Batu 4, Tunjong, 16010 Kota Bharu; "
      "(3) Pengkalan Chepa — Lot 2330, Tingkat Bawah, Bangunan Koperasi Guru, Padang Bongor, Pengkalan Chepa, Kota Bharu."),
     ("Adakah Mr Absorber buat servis kereta biasa seperti tukar minyak hitam?",
      "Ya. Sebagai pakar servis kereta Kelantan, Mr Absorber menyediakan servis bengkel berkala termasuk tukar minyak hitam dan penapis minyak "
@@ -196,7 +206,7 @@ FAQ = [
     ("Perlu buat temujanji sebelum datang?",
      "Disyorkan WhatsApp cawangan dahulu supaya slot bay dan stok part untuk kereta anda dapat disediakan, terutamanya untuk penukaran absorber dan set suspension."),
     ("Apakah waktu operasi Mr Absorber?",
-     "Cawangan Kota Bharu (Jalan Kuala Krai, Batu 4) dibuka setiap hari dari 9:30 pagi hingga 6:00 petang. Untuk cawangan Pasir Mas dan Pengkalan Chepa, sila hubungi cawangan melalui WhatsApp atau telefon."),
+     "Cawangan Kota Bharu (Tunjong, Jalan Kuala Krai Batu 4) dibuka setiap hari dari 9:30 pagi hingga 6:00 petang. Untuk cawangan Pasir Mas dan Pengkalan Chepa, sila hubungi cawangan melalui WhatsApp atau telefon."),
     ("Berapa harga tukar absorber atau servis kereta?",
      "Harga bergantung pada model kereta, jenama dan jenis part yang dipilih. WhatsApp model kereta anda ke cawangan terdekat untuk mendapatkan sebut harga."),
     ("Boleh beli alat ganti suspension sahaja tanpa pasang?",

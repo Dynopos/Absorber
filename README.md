@@ -57,6 +57,8 @@ llms.txt robots.txt sitemap.xml 404.html site.webmanifest   (DIJANA)
 - [ ] **Gambar cawangan Pengkalan Chepa** — guna gambar Mr Absorber + NNS Group Autocare; sahkan ini memang cawangan Pengkalan Chepa.
 - [ ] **NNS Autoparts Sdn. Bhd.** sebagai pemilik (dibaca daripada papan tanda) — sahkan.
 - [ ] **Pin Google Maps / koordinat GPS** setiap cawangan — sekarang peta mencari mengikut alamat. Hantar pautan pin untuk ketepatan.
+- [ ] **Snapshot daripada video** (10 gambar `assets/img/*-480/-960.webp`) — resolusi asal video (464–576 px lebar). Nombor plat kereta pelanggan kelihatan dalam beberapa gambar; beritahu jika mahu dikaburkan. Gantikan dengan foto kamera sebenar bila ada untuk kualiti lebih tajam.
+- [ ] **TikTok @mrabsorberpasirmas** (dilihat dalam video) — sahkan sebelum dimasukkan ke laman.
 - [ ] Pautan **Facebook / Instagram / TikTok** & **Google Business Profile** (untuk `sameAs` dan ulasan ★).
 - [ ] Selepas terbit: daftar **Google Search Console** & **Bing Webmaster Tools**, hantar `sitemap.xml`,
       letak URL laman dalam Google Business Profile setiap cawangan.

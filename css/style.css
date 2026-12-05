@@ -520,3 +520,7 @@ p{overflow-wrap:anywhere}
   .cover .cover__go{opacity:1;transform:none;pointer-events:auto}
   .cover{transition:none}
 }
+/* Gambar dalam artikel (snapshot video — potret) */
+.prose .fig{margin:26px auto 30px;max-width:380px}
+.prose .fig img{width:100%;height:auto;border-radius:var(--r-lg,18px);box-shadow:var(--shadow)}
+.prose .fig figcaption{margin-top:10px;font-size:13.5px;color:var(--muted,#9aa6b6);text-align:center}
