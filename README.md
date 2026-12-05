@@ -47,11 +47,11 @@ llms.txt robots.txt sitemap.xml 404.html site.webmanifest   (DIJANA)
 
 ## Deploy
 - **Netlify (disyorkan):** Add new site → Import dari GitHub → repo ini → publish directory `.` (tiada build command).
-- **GitHub Pages:** Settings → Pages → Deploy from a branch → `/ (root)`. Fail `.nojekyll` sudah ada.
+- **GitHub Pages:** Settings → Pages → Deploy from a branch → `main` · `/ (root)`. Fail `.nojekyll` dan `CNAME` (mrabsorberkelantan.com) sudah ada.
 - Selepas domain disambung: tukar `SITE` dalam `tools/data.py` kepada domain sebenar, jalankan build semula.
 
 ## Perlu disahkan / dibuat oleh pemilik
-- [ ] **Domain** — sekarang ditetapkan `https://mrabsorber.com.my` (anggaran). Tukar dalam `tools/data.py`.
+- [x] **Domain** — `https://mrabsorberkelantan.com` (fail `CNAME`). Jika domain bertukar, kemas kini `CNAME` dan `SITE` dalam `tools/data.py`.
 - [ ] **Poskod Pasir Mas** — ditulis `17000` (mesej asal tertulis "1700"). Poskod Pengkalan Chepa tidak dimasukkan.
 - [ ] **Waktu operasi** — hanya Kota Bharu (setiap hari 9:30 pagi–6:00 petang, dari gambar pintu kedai). Beri waktu Pasir Mas & Pengkalan Chepa.
 - [ ] **Gambar cawangan Pengkalan Chepa** — guna gambar Mr Absorber + NNS Group Autocare; sahkan ini memang cawangan Pengkalan Chepa.

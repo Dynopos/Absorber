@@ -3,8 +3,8 @@
 Tukar maklumat di sini, kemudian jalankan:  python3 tools/build.py
 """
 
-# Domain laman. TUKAR kepada domain sebenar sebelum terbit (cth. https://www.mrabsorber.com.my).
-SITE = "https://mrabsorber.com.my"
+# Domain laman (sama dengan fail CNAME untuk GitHub Pages).
+SITE = "https://mrabsorberkelantan.com"
 VERSION = "20261205-4"          # naikkan setiap kali CSS/JS berubah (cache-busting)
 UPDATED = "2026-12-05"          # tarikh kemas kini (ISO)
 UPDATED_MS = "5 Disember 2026"
