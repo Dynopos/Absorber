@@ -70,6 +70,7 @@ ICONS = """<svg width="0" height="0" style="position:absolute" aria-hidden="true
   <symbol id="i-snow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 2v20M4.2 6.5l15.6 11M4.2 17.5l15.6-11M9.5 3.5 12 5.5l2.5-2M9.5 20.5 12 18.5l2.5 2"/></symbol>
   <symbol id="i-scan" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3m4-4h2l1.5-3 3 6 1.5-3h2"/></symbol>
   <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21.9v-7.4h2.5l.4-2.9h-2.9V9.8c0-.8.2-1.4 1.4-1.4h1.6V5.8a20 20 0 0 0-2.3-.1c-2.2 0-3.8 1.4-3.8 3.9v2H8v2.9h2.4v7.4a10 10 0 1 1 3.1 0Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M7.5 2.9h9a4.6 4.6 0 0 1 4.6 4.6v9a4.6 4.6 0 0 1-4.6 4.6h-9a4.6 4.6 0 0 1-4.6-4.6v-9a4.6 4.6 0 0 1 4.6-4.6Z"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></symbol>
   <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8a4.7 4.7 0 0 1-4.7-4.8Z"/></symbol>
   <symbol id="i-box" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10 9-5M12 12v10M12 12 3 7m4.5-2.5 9 5"/></symbol>
 </svg>"""
@@ -472,7 +473,7 @@ def build_home():
   <div class="gallery reveal" id="gallery">
 {''.join(f'    <button type="button" data-full="{IMG}{n}-960.webp" data-cap="{E(c)}"><img src="{IMG}{n}-480.webp" width="{dim480(n)[0]}" height="{dim480(n)[1]}" alt="{E(c)} — {NAME}" loading="lazy"></button>' + chr(10) for n, c in GALLERY)}  </div>
   <div class="follow reveal">
-    <p><b>Tonton video kerja kami</b> — tips kereta, checking absorber &amp; promosi terkini di TikTok dan Facebook.</p>
+    <p><b>Tonton video kerja kami</b> — tips kereta, checking absorber &amp; promosi terkini di TikTok, Facebook &amp; Instagram.</p>
     {social_links("soc soc--big")}
   </div>
 </section>
