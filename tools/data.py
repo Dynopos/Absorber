@@ -5,7 +5,7 @@ Tukar maklumat di sini, kemudian jalankan:  python3 tools/build.py
 
 # Domain laman. TUKAR kepada domain sebenar sebelum terbit (cth. https://www.mrabsorber.com.my).
 SITE = "https://mrabsorber.com.my"
-VERSION = "20261205-3"          # naikkan setiap kali CSS/JS berubah (cache-busting)
+VERSION = "20261205-4"          # naikkan setiap kali CSS/JS berubah (cache-busting)
 UPDATED = "2026-12-05"          # tarikh kemas kini (ISO)
 UPDATED_MS = "5 Disember 2026"
 
@@ -17,6 +17,11 @@ TAGLINE = "Pakar Servis Kereta Kelantan"
 SINCE = "2013"
 KEYWORD = "Servis Kereta Kelantan"
 
+# Media sosial: (nama, URL, ikon, label paparan)
+SOCIAL = [
+    ("Facebook", "https://www.facebook.com/share/1EERET31eu/", "i-fb", "Mr Absorber"),
+    ("TikTok", "https://www.tiktok.com/@mrabsorberpasirmas", "i-tt", "@mrabsorberpasirmas"),
+]
 DEFAULT_MSG = "Salam Mr Absorber, saya nak tanya tentang servis kereta."
 
 BRANCHES = [

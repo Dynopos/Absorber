@@ -69,6 +69,8 @@ ICONS = """<svg width="0" height="0" style="position:absolute" aria-hidden="true
   <symbol id="i-oil" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="M3 9h3l2-2h5l2 2h3l3-2v2l-4 7H5a2 2 0 0 1-2-2V9Zm3-2V5m0 0H4m2 0h2M20 18.5a1.5 1.5 0 1 1-3 0c0-1 1.5-3 1.5-3s1.5 2 1.5 3Z"/></symbol>
   <symbol id="i-snow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 2v20M4.2 6.5l15.6 11M4.2 17.5l15.6-11M9.5 3.5 12 5.5l2.5-2M9.5 20.5 12 18.5l2.5 2"/></symbol>
   <symbol id="i-scan" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3m4-4h2l1.5-3 3 6 1.5-3h2"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21.9v-7.4h2.5l.4-2.9h-2.9V9.8c0-.8.2-1.4 1.4-1.4h1.6V5.8a20 20 0 0 0-2.3-.1c-2.2 0-3.8 1.4-3.8 3.9v2H8v2.9h2.4v7.4a10 10 0 1 1 3.1 0Z"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8a4.7 4.7 0 0 1-4.7-4.8Z"/></symbol>
   <symbol id="i-box" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10 9-5M12 12v10M12 12 3 7m4.5-2.5 9 5"/></symbol>
 </svg>"""
 
@@ -156,6 +158,11 @@ def pick_modal():
 </div>
 """
 
+def social_links(cls="soc"):
+    return f'<div class="{cls}">' + "".join(
+        f'<a href="{u}" target="_blank" rel="noopener me" aria-label="{n} {E(lbl)}"><svg class="ico" aria-hidden="true"><use href="#{ic}"/></svg><span>{n}</span></a>'
+        for n, u, ic, lbl in SOCIAL) + "</div>"
+
 def footer(prefix, home):
     h = "" if home else prefix
     brs = "".join(
@@ -165,7 +172,7 @@ def footer(prefix, home):
     arts = "".join(f'<a href="{prefix}artikel/{a["slug"]}/">{E(a["title"].split(":")[0].split("—")[0].split("?")[0].strip())}</a>' for a in ARTICLES)
     return f"""<footer class="foot">
   <div class="wrap foot__in">
-    <div class="foot__brand"><img src="{prefix}{IMG}logo-320.webp" width="320" height="102" alt="{NAME}" loading="lazy"><p>Pakar servis kereta Kelantan sejak {SINCE}. {SLOGAN}. Dimiliki oleh {LEGAL}</p></div>
+    <div class="foot__brand"><img src="{prefix}{IMG}logo-320.webp" width="320" height="102" alt="{NAME}" loading="lazy"><p>Pakar servis kereta Kelantan sejak {SINCE}. {SLOGAN}. Dimiliki oleh {LEGAL}</p>{social_links()}</div>
     <nav class="foot__nav" aria-label="Pautan footer">
       <a href="{h}#servis">Servis</a><a href="{h}#produk">Produk Suspension</a><a href="{h}#cawangan">Cawangan &amp; Lokasi</a><a href="{h}#galeri">Galeri</a><a href="{prefix}artikel/">Artikel</a><a href="{h}#soalan">Soalan Lazim</a>{arts}
     </nav>
@@ -201,6 +208,7 @@ def org_node():
         "areaServed": {"@type": "State", "name": "Kelantan", "containedInPlace": {"@type": "Country", "name": "Malaysia"}},
         "knowsAbout": ["servis kereta", "absorber kereta", "suspension kereta", "aircond kereta", "diagnose kereta", "coilover", "spring kereta"],
         "brand": [{"@type": "Brand", "name": b} for b in BRANDS],
+        "sameAs": [u for _, u, _, _ in SOCIAL],
         "subOrganization": [{"@id": f'{SITE}/#{b["id"]}'} for b in BRANCHES],
         "contactPoint": [{"@type": "ContactPoint", "telephone": tel(n), "contactType": "customer service", "name": f'{p} ({b["area"]})',
                           "areaServed": "MY", "availableLanguage": ["ms", "en"]} for b in BRANCHES for p, n, _ in b["people"]],
@@ -463,6 +471,10 @@ def build_home():
   <div class="head reveal"><div><span class="eyebrow"><span class="dot"></span>Galeri</span><h2 id="gal-h">Kerja &amp; <em>Bengkel Kami</em></h2><p class="sub">Gambar sebenar cawangan dan kerja Mr Absorber — tekan untuk paparan penuh.</p></div></div>
   <div class="gallery reveal" id="gallery">
 {''.join(f'    <button type="button" data-full="{IMG}{n}-960.webp" data-cap="{E(c)}"><img src="{IMG}{n}-480.webp" width="{dim480(n)[0]}" height="{dim480(n)[1]}" alt="{E(c)} — {NAME}" loading="lazy"></button>' + chr(10) for n, c in GALLERY)}  </div>
+  <div class="follow reveal">
+    <p><b>Tonton video kerja kami</b> — tips kereta, checking absorber &amp; promosi terkini di TikTok dan Facebook.</p>
+    {social_links("soc soc--big")}
+  </div>
 </section>
 
 <!-- ============ ARTIKEL ============ -->
@@ -652,7 +664,7 @@ def build_meta_files():
     for q, a in FAQ:
         lines += [f"**{q}**", a, ""]
     lines += ["## Artikel"] + [f"- [{a['title']}]({SITE}/artikel/{a['slug']}/): {a['desc']}" for a in ARTICLES]
-    lines += ["", "## Pautan", f"- Laman utama: {SITE}/", f"- Servis: {SITE}/#servis", f"- Cawangan: {SITE}/#cawangan", f"- Soalan lazim: {SITE}/#soalan", ""]
+    lines += ["", "## Pautan", f"- Laman utama: {SITE}/", f"- Servis: {SITE}/#servis", f"- Cawangan: {SITE}/#cawangan", f"- Soalan lazim: {SITE}/#soalan"] + [f"- {n}: {u}" for n, u, _, _ in SOCIAL] + [""]
     write("llms.txt", "\n".join(lines))
 
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User",
