@@ -22,7 +22,7 @@ DIMS = {  # lebar 960 → tinggi (diukur selepas optimumkan)
     "cawangan-pengkalan-chepa": (576, 675), "chassis-simulator-pengkalan-chepa": (464, 832),
     "dinding-pameran-absorber": (576, 1024), "full-checking-bawah-kereta": (464, 832),
     "juruteknik-bay-2": (576, 1024), "perbandingan-absorber": (576, 686), "roda-atas-simulator": (576, 675),
-    "semakan-enjin": (464, 832), "servis-aircond-mesin": (576, 984), "set-proexpert-myvi": (576, 1024),
+    "semakan-enjin": (464, 832), "pemilik-mohd-nazri": 1280, "servis-aircond-mesin": (576, 984), "set-proexpert-myvi": (576, 1024),
 }
 def dim(n):  # (lebar, tinggi) fail "-960"
     v = DIMS[n]; return v if isinstance(v, tuple) else (960, v)
@@ -175,7 +175,7 @@ def footer(prefix, home):
   <div class="wrap foot__in">
     <div class="foot__brand"><img src="{prefix}{IMG}logo-320.webp" width="320" height="102" alt="{NAME}" loading="lazy"><p>Pakar servis kereta Kelantan sejak {SINCE}. {SLOGAN}. Dimiliki oleh {LEGAL}</p>{social_links()}</div>
     <nav class="foot__nav" aria-label="Pautan footer">
-      <a href="{h}#servis">Servis</a><a href="{h}#produk">Produk Suspension</a><a href="{h}#cawangan">Cawangan &amp; Lokasi</a><a href="{h}#galeri">Galeri</a><a href="{prefix}artikel/">Artikel</a><a href="{h}#soalan">Soalan Lazim</a>{arts}
+      <a href="{h}#servis">Servis</a><a href="{h}#produk">Produk Suspension</a><a href="{h}#cawangan">Cawangan &amp; Lokasi</a><a href="{h}#galeri">Galeri</a><a href="{h}#pemilik">Kenali Pemilik</a><a href="{prefix}artikel/">Artikel</a><a href="{h}#soalan">Soalan Lazim</a>{arts}
     </nav>
     <div class="foot__brs">{brs}</div>
   </div>
@@ -211,6 +211,10 @@ def org_node():
         "knowsAbout": ["servis kereta", "absorber kereta", "suspension kereta", "aircond kereta", "diagnose kereta", "coilover", "spring kereta"],
         "brand": [{"@type": "Brand", "name": b} for b in BRANDS],
         "sameAs": [u for _, u, _, _ in SOCIAL],
+        "founder": {"@type": "Person", "@id": SITE + "/#pemilik", "name": OWNER["name"], "jobTitle": OWNER["role"],
+                    "image": f"{SITE}/{IMG}{OWNER['img']}-960.webp", "url": SITE + "/#pemilik",
+                    "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universiti Malaya"},
+                    "award": OWNER["award"], "worksFor": {"@id": ORG_ID}, "knowsAbout": ["automotif", "servis kereta", "suspension kereta", "alat ganti kereta"]},
         "subOrganization": [{"@id": f'{SITE}/#{b["id"]}'} for b in BRANCHES],
         "contactPoint": [{"@type": "ContactPoint", "telephone": tel(n), "contactType": "customer service", "name": f'{p} ({b["area"]})',
                           "areaServed": "MY", "availableLanguage": ["ms", "en"]} for b in BRANCHES for p, n, _ in b["people"]],
@@ -489,6 +493,25 @@ def build_home():
 {''.join(art_card(a, "", i) for i, a in enumerate(ARTICLES))}  </div>
 </section>
 
+<!-- ============ KENALI PEMILIK ============ -->
+<section class="section wrap" id="pemilik" aria-labelledby="owner-h">
+  <div class="owner">
+    <figure class="owner__photo reveal">{pic(OWNER["img"], OWNER["img_alt"], "(min-width: 1024px) 34vw, (min-width: 700px) 45vw, 100vw")}
+      <figcaption><b>{E(OWNER["name"])}</b><span>{E(OWNER["role"])}</span></figcaption>
+      <span class="badge badge--red owner__award">🏆 {E(OWNER["award"])}</span>
+    </figure>
+    <div class="owner__body reveal" style="--d:.08s">
+      <span class="eyebrow"><span class="dot"></span>Kenali Pemilik</span>
+      <h2 id="owner-h">Di Sebalik <em>{NAME}</em></h2>
+      <p class="owner__lead"><strong>{E(OWNER["name"])}</strong> ialah pemilik dan pengasas {NAME} Kelantan. Lulusan Ijazah Sarjana Muda Universiti Malaya dan penerima <strong>{E(OWNER["award"])}</strong>, beliau membina {NAME} daripada pengalaman lebih 10 tahun dalam dunia automotif.</p>
+      <ul class="owner__creds">{"".join(f'<li><span>{E(k)}</span><b>{E(v)}</b></li>' for k, v in OWNER["creds"])}</ul>
+      <h3 class="owner__h3">Perjalanan Kerjaya</h3>
+      <ol class="owner__path">{"".join(f'<li>{E(x)}</li>' for x in OWNER["path"])}</ol>
+      <p class="owner__note">Bermula dari kaunter alat ganti dan bilik pameran kereta, beliau faham apa yang pelanggan perlukan — harga jujur, alat ganti yang betul dan kerja yang kemas. Itulah asas {NAME}: <strong>{SLOGAN}</strong>.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ============ TENTANG ============ -->
 <section class="section wrap" id="tentang" aria-labelledby="about-h">
   <div class="about">
@@ -504,6 +527,7 @@ def build_home():
       <dl class="facts">
         <div><dt>Nama</dt><dd>{NAME} ({LEGAL})</dd></div>
         <div><dt>Jenis</dt><dd>Pakar servis kereta Kelantan — bengkel kereta &amp; pengedar alat ganti</dd></div>
+        <div><dt>Pemilik</dt><dd><a href="#pemilik">{E(OWNER["name"])}</a> — {E(OWNER["award"])}</dd></div>
         <div><dt>Sejak</dt><dd>{SINCE}</dd></div>
         <div><dt>Cawangan</dt><dd>Pasir Mas · Kota Bharu (Tunjong, Batu 4 Jalan Kuala Krai) · Pengkalan Chepa</dd></div>
         <div><dt>Servis</dt><dd>Servis bengkel &amp; minyak hitam, checking absorber, checking komponen suspension, masalah aircond, diagnose kereta, jualan komponen suspension</dd></div>
@@ -651,7 +675,7 @@ def build_meta_files():
              f"> {NAME} ialah pakar servis kereta Kelantan, Malaysia, sejak {SINCE}. "
              "Tiga cawangan: Pasir Mas, Kota Bharu (Tunjong, Jalan Kuala Krai Batu 4) dan Pengkalan Chepa. "
              "Servis bengkel & minyak hitam, checking absorber, checking komponen suspension, masalah aircond, diagnose kereta dan jualan semua komponen suspension.", "",
-             "## Fakta", f"- Nama: {NAME} (dimiliki {LEGAL})", f"- Slogan: {SLOGAN} · {TAGLINE}", f"- Sejak: {SINCE}",
+             "## Fakta", f"- Nama: {NAME} (dimiliki {LEGAL})", f"- Slogan: {SLOGAN} · {TAGLINE}", f"- Sejak: {SINCE}", f"- Pemilik: {OWNER['name']} — {OWNER['edu']}; {OWNER['award']}; lebih 10 tahun dalam automotif; Lesen Kewangan (MOF) untuk tender agensi kerajaan. Kerjaya: " + " → ".join(OWNER['path']),
              "- Kereta: lebih 70 model — " + ", ".join(CARS), "- Jenama suspension: " + ", ".join(BRANDS), "- Minyak hitam: Mannol",
              "- Tempahan: WhatsApp atau telefon cawangan", f"- Dikemas kini: {UPDATED}", "", "## Cawangan"]
     for b in BRANCHES:

@@ -550,3 +550,31 @@ p{overflow-wrap:anywhere}
 body.lock .srail{visibility:hidden}
 @media (max-width:480px){.srail a{width:40px;height:40px;padding-left:9px}.srail .ico{flex-basis:21px;width:21px;height:21px}}
 @media (prefers-reduced-motion:reduce){.srail{animation:none}}
+/* Kenali Pemilik */
+.owner{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:stretch}
+.owner__photo{position:relative;margin:0;border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:3/4;background:#0a1630}
+.owner__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 25%}
+.owner__photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(4,10,22,.92));pointer-events:none}
+.owner__photo figcaption{position:absolute;left:20px;right:20px;bottom:18px;z-index:2;display:grid;gap:4px}
+.owner__photo figcaption b{font:800 24px/1.1 var(--f-head);color:#fff}
+.owner__photo figcaption span{font:700 12px/1.3 var(--f-caps);letter-spacing:.16em;text-transform:uppercase;color:var(--green-hi)}
+.owner__award{position:absolute;top:16px;left:16px;z-index:2}
+.owner__body{position:relative;padding:26px 22px;border-radius:var(--r-xl);background:var(--g-card);box-shadow:var(--shadow)}
+.owner__body::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(47,208,74,.55),rgba(201,211,223,.12) 40%,rgba(201,211,223,.08) 60%,rgba(255,59,47,.45));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.owner__body h2{font-size:clamp(30px,5.4vw,48px);font-weight:800;text-transform:uppercase;margin:12px 0 14px}
+.owner__lead{font-size:16.5px;color:#e6edf5;margin:0 0 18px}
+.owner__creds{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.owner__creds li{display:grid;gap:5px;padding:13px 14px;border-radius:var(--r-md);background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.owner__creds span{font:700 11px/1 var(--f-caps);letter-spacing:.16em;text-transform:uppercase;color:var(--green-hi)}
+.owner__creds b{font-size:14px;line-height:1.4;color:#eef3f8;font-weight:700}
+.owner__h3{font:700 13px/1 var(--f-caps);letter-spacing:.18em;text-transform:uppercase;color:var(--silver);margin:0 0 12px}
+.owner__path{list-style:none;counter-reset:p;padding:0;margin:0 0 18px;display:grid;gap:0}
+.owner__path li{counter-increment:p;position:relative;padding:0 0 14px 40px;color:#dbe3ee;font-size:15px}
+.owner__path li::before{content:counter(p);position:absolute;left:0;top:-2px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(47,208,74,.14);border:1px solid rgba(47,208,74,.5);color:var(--green-hi);font:800 12px/1 var(--f-head)}
+.owner__path li:not(:last-child)::after{content:"";position:absolute;left:12.5px;top:26px;bottom:2px;width:1px;background:linear-gradient(var(--green-hi),transparent)}
+.owner__path li:last-child{color:#fff;font-weight:700;padding-bottom:0}
+.owner__path li:last-child::before{background:var(--green-hi);color:#04170a}
+.owner__note{color:var(--muted);margin:0;font-size:15px}
+@media (max-width:420px){.owner__creds{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:700px) and (max-width:1023px){.owner__photo{aspect-ratio:4/3}}
+@media (min-width:1024px){.owner{grid-template-columns:5fr 7fr;gap:22px}.owner__photo{aspect-ratio:auto}.owner__body{padding:36px 36px}}

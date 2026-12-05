@@ -5,7 +5,7 @@ Tukar maklumat di sini, kemudian jalankan:  python3 tools/build.py
 
 # Domain laman (sama dengan fail CNAME untuk GitHub Pages).
 SITE = "https://mrabsorberkelantan.com"
-VERSION = "20261205-6"          # naikkan setiap kali CSS/JS berubah (cache-busting)
+VERSION = "20261205-7"          # naikkan setiap kali CSS/JS berubah (cache-busting)
 UPDATED = "2026-12-05"          # tarikh kemas kini (ISO)
 UPDATED_MS = "5 Disember 2026"
 
@@ -16,6 +16,28 @@ SLOGAN = "Pandu Kereta Lama Seakan Baru"
 TAGLINE = "Pakar Servis Kereta Kelantan"
 SINCE = "2013"
 KEYWORD = "Servis Kereta Kelantan"
+
+# Pemilik / pengasas — dipaparkan di bahagian "Kenali Pemilik" & JSON-LD (founder)
+OWNER = {
+    "name": "Mohd Nazri Mohamed",
+    "role": "Pemilik & Pengasas Mr Absorber Kelantan",
+    "img": "pemilik-mohd-nazri",
+    "img_alt": "Mohd Nazri Mohamed, pemilik Mr Absorber Kelantan, duduk di bengkel Mr Absorber",
+    "edu": "Ijazah Sarjana Muda, Universiti Malaya",
+    "award": "Anugerah Usahawan MARA 2025",
+    "creds": [
+        ("Pendidikan", "Ijazah Sarjana Muda — Universiti Malaya"),
+        ("Anugerah", "Anugerah Usahawan MARA 2025"),
+        ("Pengalaman", "Lebih 10 tahun dalam industri automotif"),
+        ("Kelayakan", "Lesen Kewangan (MOF) untuk tender agensi kerajaan"),
+    ],
+    "path": [
+        "Salesman alat ganti kereta",
+        "Jurujual kereta Perodua",
+        "Perunding di Klasik Traffik",
+        "Pengasas Mr Absorber — pakar servis kereta Kelantan",
+    ],
+}
 
 # Media sosial: (nama, URL, ikon, label paparan)
 SOCIAL = [
@@ -217,4 +239,6 @@ FAQ = [
      "Harga bergantung pada model kereta, jenama dan jenis part yang dipilih. WhatsApp model kereta anda ke cawangan terdekat untuk mendapatkan sebut harga."),
     ("Boleh beli alat ganti suspension sahaja tanpa pasang?",
      "Mr Absorber ialah pusat servis dan pengedar alat ganti kenderaan. Tanya cawangan terdekat tentang stok dan pembelian part untuk model kereta anda."),
+    ("Siapa pemilik Mr Absorber Kelantan?",
+     "Mr Absorber Kelantan dimiliki oleh Mohd Nazri Mohamed, lulusan Ijazah Sarjana Muda Universiti Malaya dan penerima Anugerah Usahawan MARA 2025. Beliau mempunyai lebih 10 tahun pengalaman dalam industri automotif — bermula sebagai salesman alat ganti kereta dan jurujual kereta Perodua — dan memiliki Lesen Kewangan (MOF) untuk tender agensi kerajaan."),
 ]
