@@ -4,6 +4,10 @@ Laman statik (HTML/CSS/JS tanpa framework) untuk **Mr Absorber**: pusat servis k
 di Kelantan sejak 2013. Tiga cawangan: **Pasir Mas, Kota Bharu (Jalan Kuala Krai, Batu 4) dan Pengkalan Chepa**.
 
 ## Kandungan laman
+- **Cover / intro** (sebelum masuk laman utama): logo Mr Absorber "melantun" seperti absorber, kilauan pada logo,
+  cahaya merah/hijau, lantai grid bergerak, bar loading → butang **Masuk Website** (tirai meluncur ke atas).
+  Dipaparkan **sekali setiap sesi**; dilangkau jika pelawat datang terus ke bahagian (cth. `/#cawangan`).
+  Auto-masuk selepas 9 saat. Uji semula: buka tab baharu / mod incognito. Langkau terus: tambah `?nocover` pada URL.
 - **Laman utama** (`index.html`): hero bento, 6 servis (checking absorber, komponen suspension, servis bengkel & minyak hitam,
   aircond, diagnose, produk suspension), tempah 3 langkah, produk & jenama, 3 cawangan (alamat, telefon, WhatsApp setiap staf,
   Google Maps, Waze, peta bertab), galeri + lightbox, artikel, Tentang + Fakta Ringkas, 11 soalan lazim, CTA.
@@ -26,7 +30,7 @@ di Kelantan sejak 2013. Tiga cawangan: **Pasir Mas, Kota Bharu (Jalan Kuala Krai
 index.html            laman utama (DIJANA — jangan edit terus)
 artikel/              3 artikel + senarai artikel (DIJANA)
 css/style.css         gaya (warna jenama merah/hijau/navy)
-js/main.js            menu, animasi, dialog WhatsApp, galeri, peta
+js/main.js            cover/intro, menu, animasi, dialog WhatsApp, galeri, peta
 assets/img/           gambar WebP (480/960/1600) + og-image.jpg + logo
 tools/data.py         ⭐ SEMUA maklumat perniagaan: cawangan, telefon, servis, jenama, FAQ, domain
 tools/articles.py     ⭐ teks 3 artikel

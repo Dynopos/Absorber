@@ -69,6 +69,7 @@ def head(title, desc, path, prefix, og_img="assets/img/og-image.jpg", og_type="w
 <meta name="description" content="{E(desc)}">
 <meta name="theme-color" content="#0b1730">
 <meta name="robots" content="index, follow, max-image-preview:large">
+<script>document.documentElement.classList.add('js');try{{if(location.hash||/[?&]nocover/.test(location.search)||sessionStorage.getItem('ma-cover'))document.documentElement.classList.add('cover-seen')}}catch(e){{document.documentElement.classList.add('cover-seen')}}</script>
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="ms-MY" href="{url}">
 <link rel="alternate" hreflang="x-default" href="{url}">
@@ -281,6 +282,32 @@ def art_card(a, prefix, i=0):
     </a>
 """
 
+
+def cover_html():
+    brs = "".join(f"<li>{E(b['area'])}</li>" for b in BRANCHES)
+    brands = "".join(f"<li>{E(x)}</li>" for x in BRANDS[:8])
+    return f"""<!-- ============ COVER / INTRO (sekali setiap sesi; ?nocover untuk langkau) ============ -->
+<div class="cover" id="cover" role="dialog" aria-modal="true" aria-labelledby="coverTitle">
+  <div class="cover__bg" aria-hidden="true"><span class="cover__glow cover__glow--r"></span><span class="cover__glow cover__glow--g"></span><span class="cover__beam"></span><div class="cover__floor"></div></div>
+  <div class="cover__frame" aria-hidden="true"></div>
+  <button class="cover__skip" type="button" data-enter>Langkau</button>
+  <div class="cover__in">
+    <span class="cover__eyebrow">Since {SINCE} · Kelantan</span>
+    <div class="cover__logo"><img src="{IMG}logo-clear-960.webp" srcset="{IMG}logo-clear-480.webp 480w, {IMG}logo-clear-960.webp 960w" sizes="(min-width: 900px) 760px, 88vw" width="960" height="300" alt="{NAME}" fetchpriority="high"><span class="cover__shine" aria-hidden="true"></span></div>
+    <div class="cover__shadow" aria-hidden="true"></div>
+    <div class="cover__rule" aria-hidden="true"><span></span><b>◆</b><span></span></div>
+    <p class="cover__tag" id="coverTitle">{TAGLINE}</p>
+    <p class="cover__sub">Pakar Suspension &amp; Servis Kereta Kelantan · <b>{SLOGAN}</b></p>
+    <ul class="cover__brs" aria-label="Cawangan">{brs}</ul>
+    <div class="cover__act">
+      <div class="cover__load" aria-hidden="true"><span></span></div>
+      <button class="btn btn--green btn--lg cover__go" id="coverGo" type="button" data-enter>Masuk Website <span class="arr" aria-hidden="true">→</span></button>
+    </div>
+  </div>
+  <ul class="cover__brands" aria-hidden="true">{brands}</ul>
+</div>
+"""
+
 def build_home():
     graph = [website_node(),
              {"@type": "WebPage", "@id": SITE + "/#webpage", "url": SITE + "/", "name": f"{NAME} | {KEYWORD}",
@@ -295,9 +322,10 @@ def build_home():
     title = f"{NAME} | {KEYWORD} — Pakar Absorber & Suspension Pasir Mas, Kota Bharu, Pengkalan Chepa"
     desc = (f"{KEYWORD} di {NAME}: servis bengkel, checking absorber & suspension, aircond dan diagnose kereta. "
             "Sejak 2013, 70+ model kereta, 3 cawangan. WhatsApp sekarang.")
-    pre = ('<link rel="preload" as="image" href="assets/img/hero-960.webp" imagesrcset="assets/img/hero-480.webp 480w, '
+    pre = ('<link rel="preload" as="image" href="assets/img/logo-clear-960.webp">\n'
+           '<link rel="preload" as="image" href="assets/img/hero-960.webp" imagesrcset="assets/img/hero-480.webp 480w, '
            'assets/img/hero-960.webp 960w, assets/img/hero-1600.webp 1600w" imagesizes="(min-width: 1024px) 58vw, 100vw">\n')
-    out = head(title, desc, "/", "", jsonld=jsonld, preload=pre) + nav("", True)
+    out = head(title, desc, "/", "", jsonld=jsonld, preload=pre) + cover_html() + nav("", True)
     marquee = "".join(f"<li>{E(x)}</li>" for x in BRANDS + ["Mannol"])
     out += f"""
 <main id="kandungan">

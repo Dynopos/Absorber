@@ -3,7 +3,28 @@
    data-msg pada butang = mesej pra-isi WhatsApp (cth. "Saya nak checking absorber"). */
 (() => {
   'use strict';
-  document.documentElement.classList.add('js');
+  const root = document.documentElement;
+  root.classList.add('js');
+
+  /* ---------- Cover / intro: sekali setiap sesi. Butang muncul selepas bar loading; auto-masuk selepas 9 s ---------- */
+  const cover = document.getElementById('cover');
+  if (cover && !root.classList.contains('cover-seen')) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const go = document.getElementById('coverGo');
+    let left = false;
+    const ready = () => { cover.classList.add('is-ready'); go && go.focus({ preventScroll: true }); };
+    const enter = () => {
+      if (left) return; left = true;
+      try { sessionStorage.setItem('ma-cover', '1'); } catch (e) {}
+      cover.classList.add('is-ready', 'is-leaving');
+      setTimeout(() => { cover.hidden = true; root.classList.add('cover-seen'); }, reduce ? 0 : 1150);
+    };
+    setTimeout(ready, reduce ? 0 : 2600);
+    setTimeout(enter, 9000);
+    cover.querySelectorAll('[data-enter]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); enter(); }));
+    cover.addEventListener('click', () => { if (cover.classList.contains('is-ready')) enter(); });
+    document.addEventListener('keydown', e => { if (!left && ['Enter', 'Escape', ' '].includes(e.key)) { e.preventDefault(); enter(); } });
+  } else if (cover) cover.hidden = true;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const DEFAULT_MSG = 'Salam Mr Absorber, saya nak tanya tentang servis kereta.';

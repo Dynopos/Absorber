@@ -7,6 +7,7 @@
 <meta name="description" content="Servis Kereta Kelantan di Mr Absorber: servis bengkel, checking absorber &amp; suspension, aircond dan diagnose kereta. Sejak 2013, 70+ model kereta, 3 cawangan. WhatsApp sekarang.">
 <meta name="theme-color" content="#0b1730">
 <meta name="robots" content="index, follow, max-image-preview:large">
+<script>document.documentElement.classList.add('js');try{if(location.hash||/[?&]nocover/.test(location.search)||sessionStorage.getItem('ma-cover'))document.documentElement.classList.add('cover-seen')}catch(e){document.documentElement.classList.add('cover-seen')}</script>
 <link rel="canonical" href="https://mrabsorber.com.my/">
 <link rel="alternate" hreflang="ms-MY" href="https://mrabsorber.com.my/">
 <link rel="alternate" hreflang="x-default" href="https://mrabsorber.com.my/">
@@ -31,8 +32,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap"></noscript>
+<link rel="preload" as="image" href="assets/img/logo-clear-960.webp">
 <link rel="preload" as="image" href="assets/img/hero-960.webp" imagesrcset="assets/img/hero-480.webp 480w, assets/img/hero-960.webp 960w, assets/img/hero-1600.webp 1600w" imagesizes="(min-width: 1024px) 58vw, 100vw">
-<link rel="stylesheet" href="css/style.css?v=20261205-1">
+<link rel="stylesheet" href="css/style.css?v=20261205-2">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -850,6 +852,26 @@
 </head>
 <body>
 <a class="skip" href="#kandungan">Langkau ke kandungan</a>
+<!-- ============ COVER / INTRO (sekali setiap sesi; ?nocover untuk langkau) ============ -->
+<div class="cover" id="cover" role="dialog" aria-modal="true" aria-labelledby="coverTitle">
+  <div class="cover__bg" aria-hidden="true"><span class="cover__glow cover__glow--r"></span><span class="cover__glow cover__glow--g"></span><span class="cover__beam"></span><div class="cover__floor"></div></div>
+  <div class="cover__frame" aria-hidden="true"></div>
+  <button class="cover__skip" type="button" data-enter>Langkau</button>
+  <div class="cover__in">
+    <span class="cover__eyebrow">Since 2013 · Kelantan</span>
+    <div class="cover__logo"><img src="assets/img/logo-clear-960.webp" srcset="assets/img/logo-clear-480.webp 480w, assets/img/logo-clear-960.webp 960w" sizes="(min-width: 900px) 760px, 88vw" width="960" height="300" alt="Mr Absorber" fetchpriority="high"><span class="cover__shine" aria-hidden="true"></span></div>
+    <div class="cover__shadow" aria-hidden="true"></div>
+    <div class="cover__rule" aria-hidden="true"><span></span><b>◆</b><span></span></div>
+    <p class="cover__tag" id="coverTitle">Your Trusted Suspension Centre</p>
+    <p class="cover__sub">Pakar Suspension &amp; Servis Kereta Kelantan · <b>Pandu Kereta Lama Seakan Baru</b></p>
+    <ul class="cover__brs" aria-label="Cawangan"><li>Pasir Mas</li><li>Kota Bharu</li><li>Pengkalan Chepa</li></ul>
+    <div class="cover__act">
+      <div class="cover__load" aria-hidden="true"><span></span></div>
+      <button class="btn btn--green btn--lg cover__go" id="coverGo" type="button" data-enter>Masuk Website <span class="arr" aria-hidden="true">→</span></button>
+    </div>
+  </div>
+  <ul class="cover__brands" aria-hidden="true"><li>ProExpert</li><li>KYB</li><li>FTuned Racing</li><li>4Flex</li><li>Greber</li><li>Proride</li><li>Eibach</li><li>H&amp;R</li></ul>
+</div>
 <header class="nav" id="nav">
   <div class="wrap nav__in">
     <a class="brand" href="#utama" aria-label="Mr Absorber — laman utama">
@@ -1254,6 +1276,6 @@
   <symbol id="i-scan" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3m4-4h2l1.5-3 3 6 1.5-3h2"/></symbol>
   <symbol id="i-box" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10 9-5M12 12v10M12 12 3 7m4.5-2.5 9 5"/></symbol>
 </svg>
-<script src="js/main.js?v=20261205-1" defer></script>
+<script src="js/main.js?v=20261205-2" defer></script>
 </body>
 </html>

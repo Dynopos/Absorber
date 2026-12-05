@@ -5,7 +5,7 @@ Tukar maklumat di sini, kemudian jalankan:  python3 tools/build.py
 
 # Domain laman. TUKAR kepada domain sebenar sebelum terbit (cth. https://www.mrabsorber.com.my).
 SITE = "https://mrabsorber.com.my"
-VERSION = "20261205-1"          # naikkan setiap kali CSS/JS berubah (cache-busting)
+VERSION = "20261205-2"          # naikkan setiap kali CSS/JS berubah (cache-busting)
 UPDATED = "2026-12-05"          # tarikh kemas kini (ISO)
 UPDATED_MS = "5 Disember 2026"
 
