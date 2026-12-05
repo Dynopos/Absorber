@@ -10,10 +10,10 @@ UPDATED = "2026-12-05"          # tarikh kemas kini (ISO)
 UPDATED_MS = "5 Disember 2026"
 
 NAME = "Mr Absorber"
-ALT_NAMES = ["Mr. Absorber", "MR Absorber", "Mr Absorber Kelantan", "Mr Absorber Suspension Centre"]
+ALT_NAMES = ["Mr. Absorber", "MR Absorber", "Mr Absorber Kelantan", "Mr Absorber Servis Kereta Kelantan"]
 LEGAL = "NNS Autoparts Sdn. Bhd."   # daripada papan tanda "Dimiliki oleh" — sila sahkan
 SLOGAN = "Pandu Kereta Lama Seakan Baru"
-TAGLINE = "Your Trusted Suspension Centre"
+TAGLINE = "Pakar Servis Kereta Kelantan"
 SINCE = "2013"
 KEYWORD = "Servis Kereta Kelantan"
 
@@ -75,7 +75,7 @@ SERVICES = [
         "img": "chassis-road-simulator", "img_alt": "Kereta di atas mesin Chassis Road Simulator dengan set absorber KYB dan spring FTuned Racing",
         "badge": "Kepakaran Utama", "tag": "Suspension Check", "icon": "i-shock",
         "title": "Checking Absorber",
-        "desc": "Kereta melantun, bunyi “tok-tok” bila lalu lubang atau rasa goyang di selekoh? Absorber anda diperiksa oleh juruteknik yang fokus pada suspension sejak 2013.",
+        "desc": "Kereta melantun, bunyi “tok-tok” bila lalu lubang atau rasa goyang di selekoh? Absorber anda diperiksa oleh juruteknik berpengalaman sejak 2013.",
         "items": [
             "Semakan kebocoran & keadaan absorber depan dan belakang",
             "Mesin Chassis Road Simulator untuk bantu kesan punca bunyi & hentakan",
@@ -169,7 +169,7 @@ GALLERY = [
     ("axia-proexpert", "Perodua Axia — set ProExpert & minyak Mannol di Bay 1"),
     ("cawangan-nns-autocare", "Cawangan Mr Absorber & NNS Group Autocare"),
     ("axia-suspension-set", "Set lengkap suspension sebelum dipasang"),
-    ("booth-expo", "Booth Mr Absorber — Your Trusted Suspension Centre"),
+    ("booth-expo", "Booth Mr Absorber di pameran automotif"),
     ("pasukan-pasir-mas", "Bengkel Pemasangan Absorber & Mr Absorber Pasir Mas"),
 ]
 
@@ -180,7 +180,7 @@ FAQ = [
      "(2) Kota Bharu — Tingkat Bawah, PT1508, Jalan Kuala Krai, Batu 4, 16010 Kota Bharu; "
      "(3) Pengkalan Chepa — Lot 2330, Tingkat Bawah, Bangunan Koperasi Guru, Padang Bongor, Pengkalan Chepa, Kota Bharu."),
     ("Adakah Mr Absorber buat servis kereta biasa seperti tukar minyak hitam?",
-     "Ya. Selain pakar suspension, Mr Absorber menyediakan servis bengkel berkala termasuk tukar minyak hitam dan penapis minyak "
+     "Ya. Sebagai pakar servis kereta Kelantan, Mr Absorber menyediakan servis bengkel berkala termasuk tukar minyak hitam dan penapis minyak "
      "menggunakan pelincir Mannol, dengan pilihan gred seperti 5W-30, 10W-30 dan 10W-40 mengikut kereta dan bajet."),
     ("Bagaimana nak tahu absorber kereta saya sudah rosak?",
      "Tanda biasa: kereta melantun beberapa kali selepas lalu bonggol, bunyi ketuk (“tok-tok”) di lubang, minyak bocor pada badan absorber, "

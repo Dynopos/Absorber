@@ -82,7 +82,7 @@ def head(title, desc, path, prefix, og_img="assets/img/og-image.jpg", og_type="w
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/{og_img}">
-<meta property="og:image:alt" content="{E(NAME)} — servis kereta & pakar suspension Kelantan">
+<meta property="og:image:alt" content="{E(NAME)} — pakar servis kereta Kelantan">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{E(title)}">
 <meta name="twitter:description" content="{E(desc)}">
@@ -112,7 +112,7 @@ def nav(prefix, home):
   <div class="wrap nav__in">
     <a class="brand" href="{h}#utama" aria-label="{NAME} — laman utama">
       <img class="brand__logo" src="{prefix}{IMG}logo-320.webp" width="320" height="102" alt="Logo {NAME}">
-      <span class="brand__txt">Suspension Centre<small>Pasir Mas · Kota Bharu · Pengkalan Chepa</small></span>
+      <span class="brand__txt">Pakar Servis Kereta<small>Pasir Mas · Kota Bharu · Pengkalan Chepa</small></span>
     </a>
     <nav class="menu" id="menu" aria-label="Menu utama">
 {items}
@@ -149,7 +149,7 @@ def footer(prefix, home):
     arts = "".join(f'<a href="{prefix}artikel/{a["slug"]}/">{E(a["title"].split(":")[0].split("—")[0].split("?")[0].strip())}</a>' for a in ARTICLES)
     return f"""<footer class="foot">
   <div class="wrap foot__in">
-    <div class="foot__brand"><img src="{prefix}{IMG}logo-320.webp" width="320" height="102" alt="{NAME}" loading="lazy"><p>Pusat servis kereta &amp; pakar suspension Kelantan sejak {SINCE}. {SLOGAN}. Dimiliki oleh {LEGAL}</p></div>
+    <div class="foot__brand"><img src="{prefix}{IMG}logo-320.webp" width="320" height="102" alt="{NAME}" loading="lazy"><p>Pakar servis kereta Kelantan sejak {SINCE}. {SLOGAN}. Dimiliki oleh {LEGAL}</p></div>
     <nav class="foot__nav" aria-label="Pautan footer">
       <a href="{h}#servis">Servis</a><a href="{h}#produk">Produk Suspension</a><a href="{h}#cawangan">Cawangan &amp; Lokasi</a><a href="{h}#galeri">Galeri</a><a href="{prefix}artikel/">Artikel</a><a href="{h}#soalan">Soalan Lazim</a>{arts}
     </nav>
@@ -181,7 +181,7 @@ def org_node():
         "@type": "Organization", "@id": ORG_ID, "name": NAME, "alternateName": ALT_NAMES, "legalName": LEGAL,
         "url": SITE + "/", "logo": SITE + "/" + IMG + "logo.jpg", "image": SITE + "/" + IMG + "og-image.jpg",
         "slogan": f"{SLOGAN} — {TAGLINE}", "foundingDate": SINCE,
-        "description": "Pusat servis kereta dan pakar suspension di Kelantan sejak 2013 dengan 3 cawangan: Pasir Mas, Kota Bharu dan Pengkalan Chepa.",
+        "description": "Pakar servis kereta Kelantan sejak 2013 — servis bengkel, checking absorber, aircond dan diagnose kereta — dengan 3 cawangan: Pasir Mas, Kota Bharu dan Pengkalan Chepa.",
         "areaServed": {"@type": "State", "name": "Kelantan", "containedInPlace": {"@type": "Country", "name": "Malaysia"}},
         "knowsAbout": ["servis kereta", "absorber kereta", "suspension kereta", "aircond kereta", "diagnose kereta", "coilover", "spring kereta"],
         "brand": [{"@type": "Brand", "name": b} for b in BRANDS],
@@ -297,7 +297,7 @@ def cover_html():
     <div class="cover__shadow" aria-hidden="true"></div>
     <div class="cover__rule" aria-hidden="true"><span></span><b>◆</b><span></span></div>
     <p class="cover__tag" id="coverTitle">{TAGLINE}</p>
-    <p class="cover__sub">Pakar Suspension &amp; Servis Kereta Kelantan · <b>{SLOGAN}</b></p>
+    <p class="cover__sub">Servis Bengkel · Absorber · Aircond · Diagnose — <b>{SLOGAN}</b></p>
     <ul class="cover__brs" aria-label="Cawangan">{brs}</ul>
     <div class="cover__act">
       <div class="cover__load" aria-hidden="true"><span></span></div>
@@ -319,7 +319,7 @@ def build_home():
              {"@type": "Blog", "@id": SITE + "/artikel/#blog", "name": "Artikel Mr Absorber", "url": SITE + "/artikel/",
               "blogPost": [{"@id": f'{SITE}/artikel/{a["slug"]}/#article'} for a in ARTICLES]}]
     jsonld = ld({"@context": "https://schema.org", "@graph": graph})
-    title = f"{NAME} | {KEYWORD} — Pakar Absorber & Suspension Pasir Mas, Kota Bharu, Pengkalan Chepa"
+    title = f"{NAME} | Pakar {KEYWORD} — Pasir Mas, Kota Bharu & Pengkalan Chepa"
     desc = (f"{KEYWORD} di {NAME}: servis bengkel, checking absorber & suspension, aircond dan diagnose kereta. "
             "Sejak 2013, 70+ model kereta, 3 cawangan. WhatsApp sekarang.")
     pre = ('<link rel="preload" as="image" href="assets/img/logo-clear-960.webp">\n'
@@ -337,9 +337,9 @@ def build_home():
       <div class="tile__bg">{pic("hero", "Pasukan juruteknik Mr Absorber di hadapan bengkel suspension dan servis kereta di Pasir Mas, Kelantan", "(min-width: 1024px) 58vw, 100vw", lazy=False, big=True)}</div>
       <div class="tile__shade"></div>
       <div class="hero__copy">
-        <span class="eyebrow"><span class="dot"></span>Suspension · Servis · Diagnose</span>
-        <h1><span class="h1-kicker">{NAME} · {KEYWORD} — Pasir Mas, Kota Bharu &amp; Pengkalan Chepa</span>Pandu Kereta Lama<br><em>Seakan Baru</em></h1>
-        <p class="lead">Pakar absorber &amp; suspension sejak {SINCE}. Servis bengkel, checking absorber, aircond dan diagnose masalah kereta di <strong>3 cawangan Kelantan</strong>.</p>
+        <span class="eyebrow"><span class="dot"></span>Servis · Absorber · Aircond · Diagnose</span>
+        <h1><span class="h1-kicker">{NAME} · Pakar {KEYWORD} — Pasir Mas, Kota Bharu &amp; Pengkalan Chepa</span>Pandu Kereta Lama<br><em>Seakan Baru</em></h1>
+        <p class="lead">Pakar servis kereta Kelantan sejak {SINCE}. Servis bengkel, checking absorber, aircond dan diagnose masalah kereta di <strong>3 cawangan Kelantan</strong>.</p>
         <div class="hero__actions">
           <a class="btn btn--green btn--lg" href="#cawangan" data-pick><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp Cawangan Terdekat</a>
           <a class="btn btn--ghost btn--lg" href="#servis">Lihat Servis ↓</a>
@@ -366,7 +366,7 @@ def build_home():
       <div class="stat"><b>{SINCE}</b><span>Beroperasi sejak</span></div>
       <div class="stat"><b>70+</b><span>Model kereta dikendalikan</span></div>
       <div class="stat"><b>3</b><span>Cawangan di Kelantan</span></div>
-      <div class="stat"><b>{len(BRANDS)}</b><span>Jenama suspension</span></div>
+      <div class="stat"><b>{len(BRANDS)}</b><span>Jenama alat ganti</span></div>
     </article>
   </div>
 
@@ -380,7 +380,7 @@ def build_home():
   <div class="head reveal">
     <div>
       <span class="eyebrow"><span class="dot"></span>Servis Kami</span>
-      <h2 id="servis-h">Servis Kereta Kelantan<br><em>Dari Suspension Ke Aircond</em></h2>
+      <h2 id="servis-h">Pakar Servis Kereta<br><em>Kelantan</em></h2>
       <p class="sub">Enam servis utama di semua cawangan Mr Absorber. Tekan butang pada setiap servis — mesej WhatsApp akan diisi automatik.</p>
     </div>
   </div>
@@ -411,8 +411,8 @@ def build_home():
     </div>
   </div>
   <div class="prod">
-    <div class="prod__img reveal" data-zoom="{IMG}booth-expo-960.webp" data-cap="Booth Mr Absorber — {TAGLINE}">
-      {pic("booth-expo", "Pameran absorber, strut dan coilover di booth Mr Absorber — Your Trusted Suspension Centre", "(min-width: 1024px) 40vw, 100vw")}
+    <div class="prod__img reveal" data-zoom="{IMG}booth-expo-960.webp" data-cap="Booth Mr Absorber di pameran automotif">
+      {pic("booth-expo", "Pameran absorber, strut dan coilover di booth Mr Absorber", "(min-width: 1024px) 40vw, 100vw")}
     </div>
     <div class="reveal" style="--d:.08s">
       <div class="prod__list">
@@ -465,15 +465,15 @@ def build_home():
     <div class="reveal">
       <span class="eyebrow"><span class="dot"></span>Tentang Kami</span>
       <h2 id="about-h">Tentang <em>{NAME}</em></h2>
-      <p class="about__lead">{NAME} ialah pusat servis kereta dan pakar suspension di Kelantan yang beroperasi sejak {SINCE}, dengan tiga cawangan di Pasir Mas (Kampung Kasa, Jalan Pasir Pekan), Kota Bharu (Jalan Kuala Krai, Batu 4) dan Pengkalan Chepa (Bangunan Koperasi Guru, Padang Bongor). Kami menyediakan servis bengkel, checking absorber, checking komponen suspension, semakan masalah aircond, diagnosis masalah kereta serta jualan semua komponen suspension untuk lebih 70 model kereta.</p>
-      <p>Slogan kami — <strong>{SLOGAN}</strong> — datang daripada apa yang pelanggan rasa selepas suspension dibaiki: kereta lebih stabil, senyap dan selesa. {NAME} dimiliki oleh {LEGAL} dan turut menyertai pameran automotif sebagai “{TAGLINE}”.</p>
+      <p class="about__lead">{NAME} ialah pakar servis kereta Kelantan yang beroperasi sejak {SINCE}, dengan tiga cawangan di Pasir Mas (Kampung Kasa, Jalan Pasir Pekan), Kota Bharu (Jalan Kuala Krai, Batu 4) dan Pengkalan Chepa (Bangunan Koperasi Guru, Padang Bongor). Kami menyediakan servis bengkel, checking absorber, checking komponen suspension, semakan masalah aircond, diagnosis masalah kereta serta jualan semua komponen suspension untuk lebih 70 model kereta.</p>
+      <p>Slogan kami — <strong>{SLOGAN}</strong> — datang daripada apa yang pelanggan rasa selepas kereta diservis dan dibaiki: lebih stabil, senyap dan selesa. {NAME} dimiliki oleh {LEGAL} dan turut menyertai pameran automotif.</p>
       <p>Kami menjual dan memasang jenama seperti {", ".join(BRANDS[:-1])} dan {BRANDS[-1]}, serta menggunakan pelincir Mannol untuk servis minyak hitam.</p>
     </div>
     <aside class="about__facts reveal" style="--d:.08s" aria-labelledby="facts-h">
       <h3 id="facts-h">Fakta Ringkas</h3>
       <dl class="facts">
         <div><dt>Nama</dt><dd>{NAME} ({LEGAL})</dd></div>
-        <div><dt>Jenis</dt><dd>Bengkel kereta, pakar suspension &amp; pengedar alat ganti</dd></div>
+        <div><dt>Jenis</dt><dd>Pakar servis kereta Kelantan — bengkel kereta &amp; pengedar alat ganti</dd></div>
         <div><dt>Sejak</dt><dd>{SINCE}</dd></div>
         <div><dt>Cawangan</dt><dd>Pasir Mas · Kota Bharu (Batu 4, Jalan Kuala Krai) · Pengkalan Chepa</dd></div>
         <div><dt>Servis</dt><dd>Servis bengkel &amp; minyak hitam, checking absorber, checking komponen suspension, masalah aircond, diagnose kereta, jualan komponen suspension</dd></div>
@@ -592,7 +592,7 @@ def build_article_index():
   <ol class="crumbs" aria-label="Breadcrumb"><li><a href="{prefix}">Laman Utama</a></li><li aria-current="page">Artikel</li></ol>
   <section class="section" style="padding-top:26px" aria-labelledby="h">
     <div class="head"><div><span class="eyebrow"><span class="dot"></span>Artikel &amp; Panduan</span><h1 id="h" style="font-size:clamp(32px,6vw,54px);font-weight:800;text-transform:uppercase;margin-top:12px">Panduan <em>{KEYWORD}</em></h1>
-    <p class="sub">Tips daripada juruteknik Mr Absorber — pakar suspension &amp; servis kereta di Pasir Mas, Kota Bharu dan Pengkalan Chepa sejak {SINCE}.</p></div></div>
+    <p class="sub">Tips daripada juruteknik Mr Absorber — pakar servis kereta Kelantan di Pasir Mas, Kota Bharu dan Pengkalan Chepa sejak {SINCE}.</p></div></div>
     <div class="arts">
 {''.join(art_card(a, prefix, i) for i, a in enumerate(ARTICLES))}    </div>
   </section>
@@ -617,7 +617,7 @@ def build_404():
 # ---------------------------------------------------------------- fail GEO/SEO
 def build_meta_files():
     lines = [f"# {NAME} — {KEYWORD}", "",
-             f"> {NAME} ialah pusat servis kereta dan pakar absorber/suspension di Kelantan, Malaysia, sejak {SINCE}. "
+             f"> {NAME} ialah pakar servis kereta Kelantan, Malaysia, sejak {SINCE}. "
              "Tiga cawangan: Pasir Mas, Kota Bharu (Jalan Kuala Krai, Batu 4) dan Pengkalan Chepa. "
              "Servis bengkel & minyak hitam, checking absorber, checking komponen suspension, masalah aircond, diagnose kereta dan jualan semua komponen suspension.", "",
              "## Fakta", f"- Nama: {NAME} (dimiliki {LEGAL})", f"- Slogan: {SLOGAN} · {TAGLINE}", f"- Sejak: {SINCE}",

@@ -81,7 +81,7 @@ ARTICLES = [
 </ol>
 
 <h2 id="mr-absorber">Servis kereta di Mr Absorber — 3 cawangan Kelantan</h2>
-<p><strong>Mr Absorber</strong> beroperasi sejak 2013 sebagai pusat servis kereta dan pakar suspension di Kelantan, mengendalikan lebih 70 model kereta termasuk Proton, Perodua, Honda, Toyota, Mitsubishi, Naza dan Kia. Servis yang disediakan:</p>
+<p><strong>Mr Absorber</strong> beroperasi sejak 2013 sebagai pakar servis kereta Kelantan, mengendalikan lebih 70 model kereta termasuk Proton, Perodua, Honda, Toyota, Mitsubishi, Naza dan Kia. Servis yang disediakan:</p>
 <ul>
 <li>Servis bengkel & tukar minyak hitam (pelincir Mannol)</li>
 <li>Checking absorber & komponen suspension</li>
@@ -94,8 +94,8 @@ ARTICLES = [
 "faq": [
     ("Berapa kerap perlu servis kereta di Kelantan?",
      "Sebagai panduan umum, tukar minyak hitam setiap 5,000 km (mineral) hingga 10,000 km (fully synthetic) atau 6 bulan, mana yang dahulu. Kereta yang kerap melalui jalan berlubang, banjir atau trafik sesak wajar diservis lebih awal. Rujuk manual pemilik untuk jadual tepat."),
-    ("Di mana tempat servis kereta di Kelantan yang pakar suspension?",
-     "Mr Absorber ialah pusat servis kereta dan pakar suspension sejak 2013 dengan 3 cawangan: Pasir Mas, Kota Bharu (Jalan Kuala Krai, Batu 4) dan Pengkalan Chepa."),
+    ("Di mana pakar servis kereta di Kelantan?",
+     "Mr Absorber ialah pakar servis kereta Kelantan sejak 2013 dengan 3 cawangan: Pasir Mas, Kota Bharu (Jalan Kuala Krai, Batu 4) dan Pengkalan Chepa."),
     ("Apa perlu disemak selepas kereta meredah banjir?",
      "Semak minyak hitam dan minyak gear (warna seperti susu menandakan air masuk), brek, bearing roda, suspension, kabin dan aircond, serta sambungan elektrik."),
 ],
@@ -105,7 +105,7 @@ ARTICLES = [
 "slug": "tanda-absorber-kereta-rosak",
 "title": "7 Tanda Absorber Kereta Rosak & Bila Perlu Tukar — Panduan Pemandu Kelantan",
 "seo_title": "7 Tanda Absorber Kereta Rosak & Bila Perlu Tukar | Servis Kereta Kelantan",
-"desc": "Kenali 7 tanda absorber kereta rosak, cara uji sendiri, bila perlu tukar dan pilihan absorber. Panduan servis kereta Kelantan daripada pakar suspension Mr Absorber.",
+"desc": "Kenali 7 tanda absorber kereta rosak, cara uji sendiri, bila perlu tukar dan pilihan absorber. Panduan daripada Mr Absorber, pakar servis kereta Kelantan.",
 "img": "axia-suspension-set", "pos": "50% 80%", "img_alt": "Set absorber, spring performance, mounting, boot dan bump stop baharu sebelum dipasang pada Perodua Axia",
 "cap": "Set lengkap suspension — absorber, spring, mounting, boot & bump stop — sebelum dipasang.",
 "keywords": ["tanda absorber rosak", "tukar absorber kereta", "absorber kereta kelantan", "servis kereta kelantan", "bunyi tok tok kereta"],
@@ -239,7 +239,7 @@ ARTICLES = [
 </ul>
 
 <h2 id="mr-absorber">Checking aircond kereta di Mr Absorber</h2>
-<p>Selain pakar suspension, Mr Absorber menyediakan <a href="{HOME}#servis">checking masalah aircond kereta</a> dan <a href="{HOME}#servis">diagnose masalah kereta</a> di cawangan Pasir Mas, Kota Bharu dan Pengkalan Chepa. Terangkan simptom melalui WhatsApp terlebih dahulu supaya juruteknik bersedia apabila anda tiba.</p>
+<p>Sebagai pakar servis kereta Kelantan, Mr Absorber menyediakan <a href="{HOME}#servis">checking masalah aircond kereta</a> dan <a href="{HOME}#servis">diagnose masalah kereta</a> di cawangan Pasir Mas, Kota Bharu dan Pengkalan Chepa. Terangkan simptom melalui WhatsApp terlebih dahulu supaya juruteknik bersedia apabila anda tiba.</p>
 <p>Baca juga: <a href="{ART}servis-kereta-kelantan-panduan-lengkap/">Panduan lengkap servis kereta Kelantan</a> dan <a href="{ART}tanda-absorber-kereta-rosak/">7 tanda absorber kereta rosak</a>.</p>
 """,
 "faq": [
