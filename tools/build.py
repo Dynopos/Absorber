@@ -179,7 +179,7 @@ def footer(prefix, home):
     </nav>
     <div class="foot__brs">{brs}</div>
   </div>
-  <div class="wrap foot__copy">© <span id="yr">2026</span> {NAME} · {LEGAL} · {KEYWORD} — Pasir Mas, Kota Bharu &amp; Pengkalan Chepa</div>
+  <div class="wrap foot__copy">© <span id="yr">2026</span> {NAME} · {LEGAL} (No. SSM {SSM}) · {KEYWORD} — Pasir Mas, Kota Bharu &amp; Pengkalan Chepa</div>
 </footer>
 
 <nav class="srail" aria-label="Media sosial {NAME}">{"".join(f'<a class="srail__{n.lower()}" href="{u}" target="_blank" rel="noopener me" aria-label="{n} {E(lbl)}"><svg class="ico" aria-hidden="true"><use href="#{ic}"/></svg><span>{n}</span></a>' for n, u, ic, lbl in SOCIAL)}</nav>
@@ -211,6 +211,9 @@ def org_node():
         "knowsAbout": ["servis kereta", "absorber kereta", "suspension kereta", "aircond kereta", "diagnose kereta", "coilover", "spring kereta"],
         "brand": [{"@type": "Brand", "name": b} for b in BRANDS],
         "sameAs": [u for _, u, _, _ in SOCIAL],
+        "identifier": [{"@type": "PropertyValue", "propertyID": "SSM (No. Pendaftaran Syarikat)", "value": SSM_NEW},
+                       {"@type": "PropertyValue", "propertyID": "SSM (No. Lama)", "value": SSM_OLD}],
+        "taxID": SSM_NEW,
         "founder": {"@type": "Person", "@id": SITE + "/#pemilik", "name": OWNER["name"], "jobTitle": OWNER["role"],
                     "image": f"{SITE}/{IMG}{OWNER['img']}-960.webp", "url": SITE + "/#pemilik",
                     "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universiti Malaya"},
@@ -526,6 +529,7 @@ def build_home():
       <h3 id="facts-h">Fakta Ringkas</h3>
       <dl class="facts">
         <div><dt>Nama</dt><dd>{NAME} ({LEGAL})</dd></div>
+        <div><dt>No. SSM</dt><dd>{SSM}</dd></div>
         <div><dt>Jenis</dt><dd>Pakar servis kereta Kelantan — bengkel kereta &amp; pengedar alat ganti</dd></div>
         <div><dt>Pemilik</dt><dd><a href="#pemilik">{E(OWNER["name"])}</a> — {E(OWNER["award"])}</dd></div>
         <div><dt>Sejak</dt><dd>{SINCE}</dd></div>
@@ -675,7 +679,7 @@ def build_meta_files():
              f"> {NAME} ialah pakar servis kereta Kelantan, Malaysia, sejak {SINCE}. "
              "Tiga cawangan: Pasir Mas, Kota Bharu (Tunjong, Jalan Kuala Krai Batu 4) dan Pengkalan Chepa. "
              "Servis bengkel & minyak hitam, checking absorber, checking komponen suspension, masalah aircond, diagnose kereta dan jualan semua komponen suspension.", "",
-             "## Fakta", f"- Nama: {NAME} (dimiliki {LEGAL})", f"- Slogan: {SLOGAN} · {TAGLINE}", f"- Sejak: {SINCE}", f"- Pemilik: {OWNER['name']} — {OWNER['edu']}; {OWNER['award']}; lebih 10 tahun dalam automotif; Lesen Kewangan (MOF) untuk tender agensi kerajaan. Kerjaya: " + " → ".join(OWNER['path']),
+             "## Fakta", f"- Nama: {NAME} (dimiliki {LEGAL}, No. SSM {SSM})", f"- Slogan: {SLOGAN} · {TAGLINE}", f"- Sejak: {SINCE}", f"- Pemilik: {OWNER['name']} — {OWNER['edu']}; {OWNER['award']}; lebih 10 tahun dalam automotif; Lesen Kewangan (MOF) untuk tender agensi kerajaan. Kerjaya: " + " → ".join(OWNER['path']),
              "- Kereta: lebih 70 model — " + ", ".join(CARS), "- Jenama suspension: " + ", ".join(BRANDS), "- Minyak hitam: Mannol",
              "- Tempahan: WhatsApp atau telefon cawangan", f"- Dikemas kini: {UPDATED}", "", "## Cawangan"]
     for b in BRANCHES:

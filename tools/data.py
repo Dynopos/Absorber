@@ -5,13 +5,15 @@ Tukar maklumat di sini, kemudian jalankan:  python3 tools/build.py
 
 # Domain laman (sama dengan fail CNAME untuk GitHub Pages).
 SITE = "https://mrabsorberkelantan.com"
-VERSION = "20261205-8"          # naikkan setiap kali CSS/JS berubah (cache-busting)
+VERSION = "20261206-1"          # naikkan setiap kali CSS/JS berubah (cache-busting)
 UPDATED = "2026-12-05"          # tarikh kemas kini (ISO)
 UPDATED_MS = "5 Disember 2026"
 
 NAME = "Mr Absorber"
 ALT_NAMES = ["Mr. Absorber", "MR Absorber", "Mr Absorber Kelantan", "Mr Absorber Servis Kereta Kelantan"]
-LEGAL = "NNS Autoparts Sdn. Bhd."   # daripada papan tanda "Dimiliki oleh" — sila sahkan
+LEGAL = "NNS Autoparts Sdn. Bhd."   # sijil SSM (Akta Syarikat 2016), diperbadankan 22 Feb 2023
+SSM = "202301006228 (1500149-P)"
+SSM_NEW, SSM_OLD = "202301006228", "1500149-P"
 SLOGAN = "Pandu Kereta Lama Seakan Baru"
 TAGLINE = "Pakar Servis Kereta Kelantan"
 SINCE = "2013"
@@ -73,7 +75,7 @@ BRANCHES = [
         "full": "Tingkat Bawah, PT1508, Jalan Kuala Krai, Batu 4, Tunjong, 16010 Kota Bharu, Kelantan",
         "img": "cawangan-kota-bharu", "pos": "50% 64%",
         "img_alt": "Kedai Mr Absorber Kota Bharu (Tunjong) di PT1508 Jalan Kuala Krai Batu 4",
-        "people": [("Zul", "60147506537", "014-750 6537"), ("Firdaus", "60196274525", "019-627 4525")],
+        "people": [("Zul", "60147506537", "014-750 6537"), ("Firdaus", "60176318676", "017-631 8676")],
         "hours": "Buka setiap hari · 9:30 pagi – 6:00 petang",
         "hours_spec": {"opens": "09:30", "closes": "18:00"},
         "extra": "Bengkel pemasangan di bahagian belakang premis.",
