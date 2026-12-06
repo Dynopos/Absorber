@@ -6,6 +6,46 @@
   const root = document.documentElement;
   root.classList.add('js');
 
+  /* ---------- Lagu tema "Mr Absorber Kelantan": main bila pelawat tekan Masuk; butang Lagu untuk main/henti.
+     Pilihan pelawat diingat (localStorage), kedudukan lagu disambung antara halaman (sessionStorage). ---------- */
+  const song = document.getElementById('song'), mbtn = document.getElementById('music');
+  const store = (k, v, s = localStorage) => { try { v === null ? s.removeItem(k) : s.setItem(k, v); } catch (e) {} };
+  const read = (k, s = localStorage) => { try { return s.getItem(k); } catch (e) { return null; } };
+  let fadeT = 0, hiddenPause = false;
+  const fade = (to, ms, done) => {
+    clearInterval(fadeT); const from = song.volume, t0 = Date.now();
+    fadeT = setInterval(() => { const k = Math.min(1, (Date.now() - t0) / ms); song.volume = from + (to - from) * k; if (k >= 1) { clearInterval(fadeT); done && done(); } }, 40);
+  };
+  const setUI = on => { if (!mbtn) return; mbtn.classList.toggle('is-on', on); mbtn.setAttribute('aria-pressed', String(on)); mbtn.setAttribute('aria-label', on ? 'Hentikan lagu Mr Absorber Kelantan' : 'Main lagu Mr Absorber Kelantan'); };
+  const playSong = () => {
+    if (!song || !song.paused) return Promise.resolve(!!song);
+    const t = +read('ma-song-t', sessionStorage); if (t > 0 && song.currentTime === 0) { try { song.currentTime = t; } catch (e) {} }
+    song.volume = 0;
+    return song.play().then(() => { fade(.75, 1400); return true; }).catch(() => false);
+  };
+  const stopSong = () => { if (song && !song.paused) fade(0, 350, () => song.pause()); };
+  if (song) {
+    song.addEventListener('play', () => { setUI(true); store('ma-song-on', '1', sessionStorage); });
+    song.addEventListener('pause', () => { setUI(false); if (!song.ended) store('ma-song-t', String(song.currentTime), sessionStorage); if (!hiddenPause) store('ma-song-on', null, sessionStorage); });
+    song.addEventListener('ended', () => { store('ma-song-t', null, sessionStorage); store('ma-song-on', null, sessionStorage); song.currentTime = 0; });
+    addEventListener('pagehide', () => { if (!song.paused && !song.ended) store('ma-song-t', String(song.currentTime), sessionStorage); });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && !song.paused) { hiddenPause = true; song.pause(); }
+      else if (!document.hidden && hiddenPause) { hiddenPause = false; playSong(); }
+    });
+    if (mbtn) mbtn.addEventListener('click', () => {
+      if (song.paused) { store('ma-music', 'on'); playSong(); } else { store('ma-music', 'off'); stopSong(); }
+    });
+    // Sambung lagu di halaman lain jika ia sedang dimainkan (penyemak imbas mungkin perlukan satu sentuhan dahulu)
+    if (read('ma-song-on', sessionStorage) && read('ma-music') !== 'off') {
+      playSong().then(ok => {
+        if (ok) return;
+        const once = () => { ['pointerdown', 'keydown'].forEach(ev => removeEventListener(ev, once, true)); if (read('ma-music') !== 'off') playSong(); };
+        ['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, once, true));
+      });
+    }
+  }
+
   /* ---------- Cover / intro: sekali setiap sesi. Butang muncul selepas bar loading; auto-masuk selepas 9 s ---------- */
   const cover = document.getElementById('cover');
   if (cover && !root.classList.contains('cover-seen')) {
@@ -15,6 +55,7 @@
     const ready = () => { cover.classList.add('is-ready'); go && go.focus({ preventScroll: true }); };
     const enter = () => {
       if (left) return; left = true;
+      if (read('ma-music') !== 'off') playSong();
       try { sessionStorage.setItem('ma-cover', '1'); } catch (e) {}
       cover.classList.add('is-ready', 'is-leaving');
       setTimeout(() => { cover.hidden = true; root.classList.add('cover-seen'); }, reduce ? 0 : 1150);

@@ -182,6 +182,8 @@ def footer(prefix, home):
   <div class="wrap foot__copy">© <span id="yr">2026</span> {NAME} · {LEGAL} (No. SSM {SSM}) · {KEYWORD} — Pasir Mas, Kota Bharu &amp; Pengkalan Chepa</div>
 </footer>
 
+<audio id="song" src="{prefix}assets/audio/mr-absorber-kelantan.mp3" preload="none"></audio>
+<button class="music" id="music" type="button" aria-pressed="false" aria-label="Main lagu Mr Absorber Kelantan" title="Lagu Mr Absorber Kelantan"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><svg class="ico music__play" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3v10.6A4 4 0 1 0 14 17V7h4V3h-6Z"/></svg><span class="music__txt">Lagu</span></button>
 <nav class="srail" aria-label="Media sosial {NAME}">{"".join(f'<a class="srail__{n.lower()}" href="{u}" target="_blank" rel="noopener me" aria-label="{n} {E(lbl)}"><svg class="ico" aria-hidden="true"><use href="#{ic}"/></svg><span>{n}</span></a>' for n, u, ic, lbl in SOCIAL)}</nav>
 <a class="fab" href="{h}#cawangan" data-pick aria-label="WhatsApp {NAME}"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp Kami</span></a>
 <a class="totop" href="#nav" aria-label="Kembali ke atas">↑</a>
@@ -336,6 +338,7 @@ def cover_html():
       <div class="cover__load" aria-hidden="true"><span></span></div>
       <button class="btn btn--green btn--lg cover__go" id="coverGo" type="button" data-enter>Masuk Website <span class="arr" aria-hidden="true">→</span></button>
     </div>
+    <p class="cover__song" aria-hidden="true"><span class="eq"><i></i><i></i><i></i></span> Masuk bersama lagu tema “Mr Absorber Kelantan”</p>
   </div>
   <ul class="cover__brands" aria-hidden="true">{brands}</ul>
 </div>

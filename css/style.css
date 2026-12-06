@@ -578,3 +578,24 @@ body.lock .srail{visibility:hidden}
 @media (max-width:420px){.owner__creds{grid-template-columns:minmax(0,1fr)}}
 @media (min-width:700px) and (max-width:1023px){.owner__photo{aspect-ratio:4/3}}
 @media (min-width:1024px){.owner{grid-template-columns:5fr 7fr;gap:22px}.owner__photo{aspect-ratio:auto}.owner__body{padding:36px 36px}}
+/* Lagu tema */
+.eq{display:inline-flex;align-items:flex-end;gap:2px;width:14px;height:14px}
+.eq i{flex:1;height:30%;border-radius:1px;background:currentColor}
+.music{position:fixed;left:16px;bottom:16px;z-index:56;display:flex;align-items:center;gap:8px;height:46px;padding:0 14px;border-radius:999px;background:rgba(10,22,46,.88);border:1px solid var(--line);color:var(--silver);font:700 13px/1 var(--f-body);cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 10px 26px -12px rgba(0,0,0,.8);transition:border-color .3s,color .3s,background .3s}
+.music .eq{display:none}
+.music .music__play{width:18px;height:18px}
+.music:hover{color:#fff;border-color:var(--green-hi)}
+.music.is-on{color:var(--green-hi);border-color:rgba(47,208,74,.6);background:rgba(8,40,20,.9)}
+.music.is-on .eq{display:inline-flex}
+.music.is-on .music__play{display:none}
+.music.is-on .eq i,.cover__song .eq i{animation:eq 1s ease-in-out infinite}
+.music.is-on .eq i:nth-child(2),.cover__song .eq i:nth-child(2){animation-delay:-.35s}
+.music.is-on .eq i:nth-child(3),.cover__song .eq i:nth-child(3){animation-delay:-.7s}
+@keyframes eq{0%,100%{height:25%}50%{height:100%}}
+.totop{bottom:74px}
+.js:not(.cover-seen) .music{display:none}
+@media (max-width:480px){.music{width:46px;padding:0;justify-content:center}.music__txt{display:none}}
+.cover__song{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 0;color:var(--muted);font-size:12.5px;letter-spacing:.02em;opacity:0;transition:opacity .6s var(--ease) .2s}
+.cover__song .eq{color:var(--green-hi)}
+.cover.is-ready .cover__song{opacity:1}
+@media (prefers-reduced-motion:reduce){.music.is-on .eq i,.cover__song .eq i{animation:none;height:70%}}
